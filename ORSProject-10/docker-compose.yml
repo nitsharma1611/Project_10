@@ -1,31 +1,63 @@
 services:
+
   backend:
     container_name: backend-container
-    build:
-      context: .
+    image: ors-backend:1.0
+
     ports:
       - "8080:8080"
+
     depends_on:
-      - mysql
+      mysql:
+        condition: service_healthy
+
     environment:
-      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql-container:3306/orsproject10
+      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/orsproject10
       - SPRING_DATASOURCE_USERNAME=root
       - SPRING_DATASOURCE_PASSWORD=root
+
     restart: unless-stopped
+
+    networks:
+      - my-network
+
+  frontend:
+    container_name: frontend-container
+    image: ors-frontend:1.0
+
+    ports:
+      - "4200:80"
+
+    depends_on:
+      - backend
+
+    restart: unless-stopped
+
     networks:
       - my-network
 
   mysql:
     container_name: mysql-container
     image: mysql:8.0
+
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: orsproject10
+
     ports:
       - "3308:3306"
+
     volumes:
       - mysql_data:/var/lib/mysql
+
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
     restart: unless-stopped
+
     networks:
       - my-network
 
