@@ -78,6 +78,12 @@ public abstract class BaseDAOImpl<T extends BaseDTO> implements BaseDAOInt<T> {
 
 		TypedQuery<T> query = entityManager.createQuery(cq);
 
+		System.out.println("Query: " +
+			    query.unwrap(org.hibernate.query.Query.class).getQueryString());
+
+			
+		
+		
 		List<T> list = query.getResultList();
 
 		T dto = null;
