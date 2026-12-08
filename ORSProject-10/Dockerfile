@@ -12,4 +12,3 @@ EXPOSE 8080
 
 # Run the Spring Boot application
 CMD ["java", "-jar", "ORSProject-10-0.0.1-SNAPSHOT.jar"]
-
