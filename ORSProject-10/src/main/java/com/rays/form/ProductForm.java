@@ -54,13 +54,18 @@ public class ProductForm extends BaseForm {
 	}
 
 	@Override
+	public BaseDTO getDto() {
+		ProductDTO dto=	initDTO(new ProductDTO());
+		dto.setName(name);
 
-public BaseDTO getDto() {
-    ProductDTO dto = initDTO(new ProductDTO());
-    dto.setName(name);
-    dto.setBrand(brand);
-    dto.setWarranty(warranty);
-    dto.setPrice(price);
-    return dto;
-}
+		dto.setBrand(brand);
+
+		dto.setWarranty(warranty);
+
+		dto.setPrice(price);
+		return dto;
+	}
+	
+	
+
 }
