@@ -21,45 +21,26 @@ public class ProductDAOImpl extends BaseDAOImpl<ProductDTO> implements ProductDA
 	}
 
 	@Override
-	protected List<Predicate> getWhereClause(
-	        ProductDTO dto,
-	        CriteriaBuilder builder,
-	        Root<ProductDTO> qRoot) {
+	protected List<Predicate> getWhereClause(ProductDTO dto, CriteriaBuilder builder, Root<ProductDTO> qRoot) {
+		List<Predicate> whereCondition = new ArrayList<Predicate>();
 
-	    List<Predicate> whereCondition = new ArrayList<Predicate>();
+		if (!isEmptyString(dto.getName())) {
+			whereCondition.add(builder.like(builder.lower(qRoot.get("name")), "%" + dto.getName().toLowerCase() + "%"));
+		}
 
-	    // Name Search
-	    if (!isEmptyString(dto.getName())) {
+		if (!isEmptyString(dto.getBrand())) {
+			whereCondition.add(builder.like(qRoot.get("brand"), dto.getBrand() + "%"));
+		}
+		if (!isEmptyString(dto.getWarranty())) {
+			whereCondition.add(builder.like(qRoot.get("warranty"), dto.getWarranty() + "%"));
+		}
 
-	        whereCondition.add(builder.like(
-	                builder.lower(qRoot.get("name")),
-	                "%" + dto.getName().trim().toLowerCase() + "%"));
-	    }
+		if (dto.getPrice() != null) {
+			whereCondition.add(builder.equal(qRoot.get("price"), dto.getPrice()));
+		}
 
-	    // Brand Search
-	    if (!isEmptyString(dto.getBrand())) {
+		return whereCondition;
 
-	        whereCondition.add(builder.like(
-	                builder.lower(qRoot.get("brand")),
-	                "%" + dto.getBrand().trim().toLowerCase() + "%"));
-	    }
-
-	    // Warranty Search
-	    if (!isEmptyString(dto.getWarranty())) {
-
-	        whereCondition.add(builder.like(
-	                builder.lower(qRoot.get("warranty")),
-	                "%" + dto.getWarranty().trim().toLowerCase() + "%"));
-	    }
-
-	    // Price Search
-	    if (dto.getPrice() != null) {
-
-	        whereCondition.add(builder.equal(
-	                qRoot.get("price"), dto.getPrice()));
-	    }
-
-	    return whereCondition;
 	}
 
 }
