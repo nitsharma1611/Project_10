@@ -3,7 +3,7 @@ services:
 
   backend:
     container_name: backend-container
-    image: ors-backend:1.0
+    image: orsproject10-backend
 
     ports:
       - "8080:8080"
@@ -24,10 +24,10 @@ services:
 
   frontend:
     container_name: frontend-container
-    image: ors-frontend:1.0
+    image: orsproject10-frontend
 
     ports:
-      - "4200:80"
+      - "4201:80"
 
     depends_on:
       - backend
