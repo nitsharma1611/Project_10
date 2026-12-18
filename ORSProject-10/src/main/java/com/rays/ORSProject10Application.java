@@ -10,11 +10,10 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 @SpringBootApplication
 public class ORSProject10Application {
 
-	
 	public static void main(String[] args) {
 
 		SpringApplication.run(ORSProject10Application.class, args);
-System.out.println("Started ORSProject10Application");
+		System.out.println("Started ORSProject10Application");
 	}
 
 	@Bean
@@ -22,15 +21,11 @@ System.out.println("Started ORSProject10Application");
 		WebMvcConfigurer w = new WebMvcConfigurer() {
 			@Override
 			public void addCorsMappings(CorsRegistry registry) {
-				CorsRegistration cors = registry.addMapping("/**") 
-                        .allowedOrigins("http://localhost:4200") 
-                        .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
-                        .allowedHeaders("*")
-                        .allowCredentials(true);
+				CorsRegistration cors = registry.addMapping("/**").allowedOrigins("http://localhost:4200")
+						.allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS").allowedHeaders("*")
+						.allowCredentials(true);
 			}
 
-			
-			
 		};
 		return w;
 	}

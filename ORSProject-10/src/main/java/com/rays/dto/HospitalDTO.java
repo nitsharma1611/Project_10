@@ -13,7 +13,7 @@ public class HospitalDTO extends BaseDTO{
 @Column(name = "name",length = 50)
 	private String name;
 
-@Column(name = "bloodGroup",length = 50)
+@Column(name = "blood_group",length = 50)
 	private String bloodGroup;
 
 @Column(name = "disease",length = 50)

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SQL aliases match JavaBean getter names; compatible with JasperReports 6.x classic JRXML. -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Hospital" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" whenNoDataType="AllSectionsNoDetail" uuid="80be312f-88d3-4d5e-860d-650a0d5c2839">
+ <property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+ <parameter name="createdBy" class="java.lang.String"/>
+ <queryString language="SQL"><![CDATA[SELECT id, name, blood_group AS bloodGroup, disease, age
+FROM orsproject10.st_hospital
+ORDER BY id]]></queryString>
+ <field name="id" class="java.lang.Long"><property name="com.jaspersoft.studio.field.label" value="id"/><property name="com.jaspersoft.studio.field.tree.path" value="st_hospital"/></field>
+ <field name="name" class="java.lang.String"><property name="com.jaspersoft.studio.field.label" value="name"/><property name="com.jaspersoft.studio.field.tree.path" value="st_hospital"/></field>
+ <field name="bloodGroup" class="java.lang.String"><property name="com.jaspersoft.studio.field.label" value="bloodGroup"/><property name="com.jaspersoft.studio.field.tree.path" value="st_hospital"/></field>
+ <field name="disease" class="java.lang.String"><property name="com.jaspersoft.studio.field.label" value="disease"/><property name="com.jaspersoft.studio.field.tree.path" value="st_hospital"/></field>
+ <field name="age" class="java.lang.Integer"><property name="com.jaspersoft.studio.field.label" value="age"/><property name="com.jaspersoft.studio.field.tree.path" value="st_hospital"/></field>
+ <title><band height="54" splitType="Stretch">
+  <staticText>
+  <reportElement x="0" y="0" width="555" height="45" uuid="35522add-4dbe-4790-8f20-a51dfb82797a" forecolor="#203D54"/>
+  <box leftPadding="5" rightPadding="5"/>
+  <textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="SansSerif" size="20" isBold="true"/></textElement>
+  <text><![CDATA[Hospital Report]]></text>
+ </staticText>
+ </band></title>
+ <columnHeader><band height="32" splitType="Prevent">
+  <staticText>
+  <reportElement x="0" y="0" width="55" height="32" uuid="54089bbf-0fac-402d-bd8f-3ef089ddf590" mode="Opaque" backcolor="#26445B" forecolor="#FFFFFF"/>
+  <box leftPadding="5" rightPadding="5"/>
+  <textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="SansSerif" size="10" isBold="true"/></textElement>
+  <text><![CDATA[ID]]></text>
+ </staticText>
+<staticText>
+  <reportElement x="55" y="0" width="153" height="32" uuid="768c946d-8d4a-41c1-9f8b-85ab2bb59bda" mode="Opaque" backcolor="#26445B" forecolor="#FFFFFF"/>
+  <box leftPadding="5" rightPadding="5"/>
+  <textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="SansSerif" size="10" isBold="true"/></textElement>
+  <text><![CDATA[Name]]></text>
+ </staticText>
+<staticText>
+  <reportElement x="208" y="0" width="99" height="32" uuid="0b7318ea-447c-4b7e-8256-4d0514bf4350" mode="Opaque" backcolor="#26445B" forecolor="#FFFFFF"/>
+  <box leftPadding="5" rightPadding="5"/>
+  <textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="SansSerif" size="10" isBold="true"/></textElement>
+  <text><![CDATA[Blood Group]]></text>
+ </staticText>
+<staticText>
+  <reportElement x="307" y="0" width="153" height="32" uuid="42ac1e00-fe4c-40ff-8014-507d34e69c88" mode="Opaque" backcolor="#26445B" forecolor="#FFFFFF"/>
+  <box leftPadding="5" rightPadding="5"/>
+  <textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="SansSerif" size="10" isBold="true"/></textElement>
+  <text><![CDATA[Disease]]></text>
+ </staticText>
+<staticText>
+  <reportElement x="460" y="0" width="95" height="32" uuid="a52df17b-97b1-45c9-9f14-8014fc26d59c" mode="Opaque" backcolor="#26445B" forecolor="#FFFFFF"/>
+  <box leftPadding="5" rightPadding="5"/>
+  <textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="SansSerif" size="10" isBold="true"/></textElement>
+  <text><![CDATA[Age]]></text>
+ </staticText>
+ </band></columnHeader>
+ <detail><band height="26" splitType="Stretch">
+  <textField isStretchWithOverflow="true" isBlankWhenNull="true">
+  <reportElement x="0" y="0" width="55" height="26" uuid="9a4bcef6-92fd-429a-b058-10d8da060e57"/>
+  <box leftPadding="5" rightPadding="5" topPadding="3" bottomPadding="3"><bottomPen lineWidth="0.5" lineColor="#D8E0E6"/></box>
+  <textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="SansSerif" size="10"/></textElement>
+  <textFieldExpression><![CDATA[$F{id}]]></textFieldExpression>
+ </textField>
+<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+  <reportElement x="55" y="0" width="153" height="26" uuid="0de7d84d-c3ef-49cc-8890-0d22a16a9ffc"/>
+  <box leftPadding="5" rightPadding="5" topPadding="3" bottomPadding="3"><bottomPen lineWidth="0.5" lineColor="#D8E0E6"/></box>
+  <textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="SansSerif" size="10"/></textElement>
+  <textFieldExpression><![CDATA[$F{name}]]></textFieldExpression>
+ </textField>
+<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+  <reportElement x="208" y="0" width="99" height="26" uuid="07a061a4-fd79-4321-9aa4-2a7561e7dfea"/>
+  <box leftPadding="5" rightPadding="5" topPadding="3" bottomPadding="3"><bottomPen lineWidth="0.5" lineColor="#D8E0E6"/></box>
+  <textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="SansSerif" size="10"/></textElement>
+  <textFieldExpression><![CDATA[$F{bloodGroup}]]></textFieldExpression>
+ </textField>
+<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+  <reportElement x="307" y="0" width="153" height="26" uuid="eb17ba11-be86-4e7c-8174-e106bf3b62b9"/>
+  <box leftPadding="5" rightPadding="5" topPadding="3" bottomPadding="3"><bottomPen lineWidth="0.5" lineColor="#D8E0E6"/></box>
+  <textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="SansSerif" size="10"/></textElement>
+  <textFieldExpression><![CDATA[$F{disease}]]></textFieldExpression>
+ </textField>
+<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+  <reportElement x="460" y="0" width="95" height="26" uuid="6b4efd65-43e2-4e31-8687-9bbd46cb85b1"/>
+  <box leftPadding="5" rightPadding="5" topPadding="3" bottomPadding="3"><bottomPen lineWidth="0.5" lineColor="#D8E0E6"/></box>
+  <textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="SansSerif" size="10"/></textElement>
+  <textFieldExpression><![CDATA[$F{age}]]></textFieldExpression>
+ </textField>
+ </band></detail>
+ <pageFooter><band height="26">
+  <textField>
+   <reportElement x="0" y="0" width="555" height="22" uuid="02d1340f-4017-4e61-836e-bbad3a3e1dca"/>
+   <textElement textAlignment="Right" verticalAlignment="Middle"><font size="9"/></textElement>
+   <textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
+  </textField>
+ </band></pageFooter>
+</jasperReport>

@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Vehicle" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="82f90261-50f9-4344-a29a-f7350e9f94d4">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="MyAdapter "/>
+	<queryString language="SQL">
+		<![CDATA[select id,registration_no AS registrationNo,brand,model,color,year from st_vehicle]]>
+	</queryString>
+	<field name="id" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.label" value="id"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="st_vehicle"/>
+	</field>
+	<field name="registrationNo" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="registrationNo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="st_vehicle"/>
+	</field>
+	<field name="brand" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="brand"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="st_vehicle"/>
+	</field>
+	<field name="model" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="model"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="st_vehicle"/>
+	</field>
+	<field name="color" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="color"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="st_vehicle"/>
+	</field>
+	<field name="year" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.label" value="year"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="st_vehicle"/>
+	</field>
+	<group name="id">
+		<groupExpression><![CDATA[$F{id}]]></groupExpression>
+	</group>
+	<group name="registrationNo">
+		<groupExpression><![CDATA[$F{registrationNo}]]></groupExpression>
+	</group>
+	<group name="brand">
+		<groupExpression><![CDATA[$F{brand}]]></groupExpression>
+	</group>
+	<group name="model">
+		<groupExpression><![CDATA[$F{model}]]></groupExpression>
+	</group>
+	<group name="color">
+		<groupExpression><![CDATA[$F{color}]]></groupExpression>
+	</group>
+	<group name="year">
+		<groupExpression><![CDATA[$F{year}]]></groupExpression>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="81" splitType="Stretch">
+			<staticText>
+				<reportElement x="180" y="51" width="202" height="30" uuid="beafa51a-6ccd-4073-96dc-4035fad53a96"/>
+				<textElement>
+					<font size="20"/>
+				</textElement>
+				<text><![CDATA[Vehicle List Report]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="35" splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="30" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="95" height="30" uuid="4cabc97b-e51f-4f66-ab99-99015e2c1220">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="ba65c44b-3dda-4670-88eb-9dd76c909b40"/>
+				</reportElement>
+				<text><![CDATA[id]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="95" y="0" width="92" height="30" uuid="0be92f0f-ed58-49e3-8044-cdf6f65db1e4">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="95586e27-801a-4b0c-af0a-42b4d6f2f61b"/>
+				</reportElement>
+				<text><![CDATA[registrationNo]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="187" y="0" width="92" height="30" uuid="0b408d15-0283-4292-82c0-f2259bb37b3a">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="7ed301ff-5f3e-4a21-976a-9aad138389fb"/>
+				</reportElement>
+				<text><![CDATA[brand]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="279" y="0" width="92" height="30" uuid="fdfdb933-ad99-4030-b3cf-d6c7424cad62">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="0fa0939d-674d-4e5e-b891-a57d9c9e42a6"/>
+				</reportElement>
+				<text><![CDATA[model]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="371" y="0" width="92" height="30" uuid="e28b418e-d530-4bc2-a481-f65bc2f713aa">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="37c01953-20c8-47b0-b250-5af0c7264aba"/>
+				</reportElement>
+				<text><![CDATA[color]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="463" y="0" width="92" height="30" uuid="fe28195b-1e59-4265-9be4-7a9374539a8a">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="eceff08d-2218-48c6-bdb0-cc460fab8da6"/>
+				</reportElement>
+				<text><![CDATA[year]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="32" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<textField>
+				<reportElement x="0" y="0" width="95" height="30" uuid="0ab6932a-70c7-41ea-a4da-ed0ad288af87">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="ba65c44b-3dda-4670-88eb-9dd76c909b40"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{id}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="95" y="0" width="92" height="30" uuid="3f3e9ffd-3f0b-4fd7-9cef-a7bb541883bb">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="95586e27-801a-4b0c-af0a-42b4d6f2f61b"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{registrationNo}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="187" y="0" width="92" height="30" uuid="022a54b6-702b-480c-b683-86ea9d61286d">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="7ed301ff-5f3e-4a21-976a-9aad138389fb"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{brand}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="279" y="0" width="92" height="30" uuid="29ae7826-840e-43f0-90a4-2e597a642552">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="0fa0939d-674d-4e5e-b891-a57d9c9e42a6"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{model}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="371" y="0" width="92" height="30" uuid="ff1b8abf-4a34-4b24-ad8a-6e17b213cd77">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="37c01953-20c8-47b0-b250-5af0c7264aba"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{color}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="463" y="0" width="92" height="30" uuid="a5dcf8a2-6daa-47bb-beae-1a9dd0da5831">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="eceff08d-2218-48c6-bdb0-cc460fab8da6"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{year}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

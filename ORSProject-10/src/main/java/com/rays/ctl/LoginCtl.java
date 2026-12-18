@@ -126,22 +126,36 @@ public class LoginCtl extends BaseCtl<UserForm, UserDTO, UserServiceInt> {
 		return res;
 	}
 	@PostMapping("forgetPassword")
-	public ORSResponse forgetPassword(@RequestBody @Valid ForgetPasswordForm form, BindingResult bindingResult) {ORSResponse res = validate(bindingResult);
+	public ORSResponse forgetPassword(
+	        @RequestBody @Valid ForgetPasswordForm form,
+	        BindingResult bindingResult) {
 
-	if (!res.isSuccess()) {
-		return res;
+	    System.out.println("Step 1: Forget Password API");
+
+	    System.out.println("Login ID: " + form.getLoginId());
+
+	    ORSResponse res = validate(bindingResult);
+
+	    System.out.println("Step 2: Validation completed");
+
+	    if (!res.isSuccess()) {
+	        return res;
+	    }
+
+	    System.out.println("Step 3: Calling User Service");
+
+	    boolean flag = userService.forgotPassword(form.getLoginId());
+
+	    System.out.println("Step 4: User Service Result: " + flag);
+
+	    if (flag) {
+	        res.setSuccess(true);
+	        res.addMessage("Password sent to your email");
+	    } else {
+	        res.setSuccess(false);
+	        res.addMessage("Login Id not found");
+	    }
+
+	    return res;
 	}
-
-	boolean flag = userService.forgotPassword(form.getLoginId());
-
-	if (flag == true) {
-		res.setSuccess(true);
-		res.addMessage("Password sent to your email");
-	} else {
-		res.setSuccess(false);
-		res.addMessage("Login Id not found");
-	}
-
-	return res;
-}
 }

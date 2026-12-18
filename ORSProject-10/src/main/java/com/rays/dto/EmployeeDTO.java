@@ -17,7 +17,7 @@ public class EmployeeDTO extends BaseDTO {
 	private String department;
 	@Column(name = "salary")
 	private Double salary;
-	@Column(name = "joiningDate")
+	@Column(name = "joining_date")
 	private Date joiningDate;
 
 	public String getName() {
