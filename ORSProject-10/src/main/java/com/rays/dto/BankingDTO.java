@@ -13,13 +13,13 @@ import com.rays.common.BaseDTO;
 
 public class BankingDTO extends BaseDTO {
 
-	@Column(name = "accountNo")
+	@Column(name = "account_no")
 	private Long accountNo;
 
-	@Column(name = "holderName", length = 50)
+	@Column(name = "holder_name", length = 50)
 	private String holderName;
 
-	@Column(name = "accountType", length = 50)
+	@Column(name = "account_type", length = 50)
 	private String accountType;
 
 	@Column(name = "balance")

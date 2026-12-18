@@ -19,7 +19,7 @@ public class VehicleDTO extends BaseDTO {
 	@Column(name = "color", length = 50)
 	private String color;
 
-	@Column(name = "registrationNo", length = 50)
+	@Column(name = "registration_no", length = 50)
 	private String registrationNo;
 
 	@Column(name = "year")

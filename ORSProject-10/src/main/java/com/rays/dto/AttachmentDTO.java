@@ -23,7 +23,7 @@ public class AttachmentDTO extends BaseDTO {
 
 	@Column(name = "description", length = 255)
 	protected String description = null;
-	@Column(name = "userId")
+	@Column(name = "user_id")
 	protected Long userId = null;
 
 	@Lob
