@@ -68,9 +68,11 @@ public class UserCtl extends BaseCtl<UserForm, UserDTO, UserServiceInt> {
 		UserDTO dto = baseService.findById(userContext.getUserId(), userContext);
 		dto.setFirstName(form.getFirstName());
 		dto.setLastName(form.getLastName());
+		dto.setPassword(form.getPassword());
 		dto.setDob(form.getDob());
 		dto.setPhone(form.getPhone());
 		dto.setGender(form.getGender());
+		dto.setAlternateMobile(form.getAlternateMobile());
 
 		baseService.update(dto, userContext);
 		
