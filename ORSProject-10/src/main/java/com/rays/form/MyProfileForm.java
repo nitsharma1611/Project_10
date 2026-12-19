@@ -17,15 +17,22 @@ public class MyProfileForm {
 	@NotEmpty(message = "Login Id is required")
 	private String loginId;
 
+	@NotEmpty(message = "Password is required")
+	private String password;
+	
+	@NotNull(message = "Date of birth is required")
+	private Date dob;
+	
 	@NotEmpty(message = "Gender is required")
 	private String gender;
 
 	@NotEmpty(message = "Mobile No is required")
 	@Pattern(regexp = "(^$|[0-9]{10})")
 	private String phone;
-
-	@NotNull(message = "Date of birth is required")
-	private Date dob;
+	
+	@NotEmpty(message = "Alternate Mobile No is required")
+	@Pattern(regexp = "(^$|[0-9]{10})")
+	private String alternateMobile;
 
 	public String getFirstName() {
 		return firstName;
@@ -51,6 +58,22 @@ public class MyProfileForm {
 		this.loginId = loginId;
 	}
 
+	public String getPassword() {
+		return password;
+	}
+
+	public void setPassword(String password) {
+		this.password = password;
+	}
+
+	public Date getDob() {
+		return dob;
+	}
+
+	public void setDob(Date dob) {
+		this.dob = dob;
+	}
+
 	public String getGender() {
 		return gender;
 	}
@@ -67,11 +90,13 @@ public class MyProfileForm {
 		this.phone = phone;
 	}
 
-	public Date getDob() {
-		return dob;
+	public String getAlternateMobile() {
+		return alternateMobile;
 	}
 
-	public void setDob(Date dob) {
-		this.dob = dob;
+	public void setAlternateMobile(String alternateMobile) {
+		this.alternateMobile = alternateMobile;
 	}
+	
+
 }
