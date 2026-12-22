@@ -172,6 +172,66 @@ INSERT INTO `st_course` VALUES (1,'Bachelor of Computer Applications','3 Years',
 UNLOCK TABLES;
 
 --
+-- Table structure for table `st_doctor`
+--
+
+DROP TABLE IF EXISTS `st_doctor`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `st_doctor` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `created_by` varchar(50) DEFAULT NULL,
+  `created_datetime` datetime(6) DEFAULT NULL,
+  `modified_by` varchar(50) DEFAULT NULL,
+  `modified_datetime` datetime(6) DEFAULT NULL,
+  `experience` bigint DEFAULT NULL,
+  `name` varchar(50) DEFAULT NULL,
+  `number` varchar(50) DEFAULT NULL,
+  `specialization` varchar(50) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `st_doctor`
+--
+
+LOCK TABLES `st_doctor` WRITE;
+/*!40000 ALTER TABLE `st_doctor` DISABLE KEYS */;
+/*!40000 ALTER TABLE `st_doctor` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `st_drone`
+--
+
+DROP TABLE IF EXISTS `st_drone`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `st_drone` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `created_by` varchar(50) DEFAULT NULL,
+  `created_datetime` datetime(6) DEFAULT NULL,
+  `modified_by` varchar(50) DEFAULT NULL,
+  `modified_datetime` datetime(6) DEFAULT NULL,
+  `code` varchar(50) DEFAULT NULL,
+  `name` varchar(50) DEFAULT NULL,
+  `status` varchar(50) DEFAULT NULL,
+  `zone` varchar(50) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `st_drone`
+--
+
+LOCK TABLES `st_drone` WRITE;
+/*!40000 ALTER TABLE `st_drone` DISABLE KEYS */;
+/*!40000 ALTER TABLE `st_drone` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `st_employee`
 --
 
@@ -243,6 +303,36 @@ INSERT INTO `st_faculty` VALUES (1,'Krishna','Yadav','1976-01-01 00:00:00','kris
 UNLOCK TABLES;
 
 --
+-- Table structure for table `st_fee`
+--
+
+DROP TABLE IF EXISTS `st_fee`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `st_fee` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `created_by` varchar(50) DEFAULT NULL,
+  `created_datetime` datetime(6) DEFAULT NULL,
+  `modified_by` varchar(50) DEFAULT NULL,
+  `modified_datetime` datetime(6) DEFAULT NULL,
+  `amount` bigint DEFAULT NULL,
+  `name` varchar(255) DEFAULT NULL,
+  `pay_date` datetime(6) DEFAULT NULL,
+  `status` varchar(255) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `st_fee`
+--
+
+LOCK TABLES `st_fee` WRITE;
+/*!40000 ALTER TABLE `st_fee` DISABLE KEYS */;
+/*!40000 ALTER TABLE `st_fee` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `st_hospital`
 --
 
@@ -305,6 +395,36 @@ INSERT INTO `st_library` VALUES (1,'Core Java','Cay Horstmann',650,_binary '','
 UNLOCK TABLES;
 
 --
+-- Table structure for table `st_light`
+--
+
+DROP TABLE IF EXISTS `st_light`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `st_light` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `created_by` varchar(50) DEFAULT NULL,
+  `created_datetime` datetime(6) DEFAULT NULL,
+  `modified_by` varchar(50) DEFAULT NULL,
+  `modified_datetime` datetime(6) DEFAULT NULL,
+  `code` varchar(50) DEFAULT NULL,
+  `level` bigint DEFAULT NULL,
+  `name` varchar(50) DEFAULT NULL,
+  `status` varchar(50) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `st_light`
+--
+
+LOCK TABLES `st_light` WRITE;
+/*!40000 ALTER TABLE `st_light` DISABLE KEYS */;
+/*!40000 ALTER TABLE `st_light` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `st_marksheet`
 --
 
@@ -335,6 +455,66 @@ LOCK TABLES `st_marksheet` WRITE;
 /*!40000 ALTER TABLE `st_marksheet` DISABLE KEYS */;
 INSERT INTO `st_marksheet` VALUES (1,'20260001','Aarav Sharma',59,58,55,1,'admin','2025-01-01 10:07:00.000000','admin','2025-01-01 11:11:00.000000'),(2,'20260002','Vivaan Verma',66,61,60,2,'admin','2025-02-02 11:14:00.000000','admin','2025-02-02 12:22:00.000000'),(3,'20260003','Aditya Patel',73,64,65,3,'admin','2025-03-03 12:21:00.000000','admin','2025-03-03 13:33:00.000000'),(4,'20260004','Vihaan Gupta',80,67,70,4,'admin','2025-04-04 13:28:00.000000','admin','2025-04-04 14:44:00.000000'),(5,'20260005','Arjun Singh',87,70,75,5,'admin','2025-05-05 14:35:00.000000','admin','2025-05-05 15:55:00.000000'),(6,'20260006','Sai Jain',94,73,80,6,'admin','2025-06-06 15:42:00.000000','admin','2025-06-06 16:06:00.000000'),(7,'20260007','Reyansh Kumar',52,76,85,7,'admin','2025-07-07 16:49:00.000000','admin','2025-07-07 10:17:00.000000'),(8,'20260008','Ayaan Joshi',59,79,90,8,'admin','2025-08-08 09:56:00.000000','admin','2025-08-08 11:28:00.000000'),(9,'20260009','Krishna Mehta',66,82,95,9,'admin','2025-09-09 10:03:00.000000','admin','2025-09-09 12:39:00.000000'),(10,'20260010','Ishaan Rao',73,85,100,10,'admin','2025-10-10 11:10:00.000000','admin','2025-10-10 13:50:00.000000'),(11,'20260011','Shaurya Mishra',80,88,54,11,'admin','2025-11-11 12:17:00.000000','admin','2025-11-11 14:01:00.000000'),(12,'20260012','Atharv Shah',87,91,59,12,'admin','2025-12-12 13:24:00.000000','admin','2025-12-12 15:12:00.000000'),(13,'20260013','Dhruv Yadav',94,94,64,13,'admin','2025-01-13 14:31:00.000000','admin','2025-01-13 16:23:00.000000'),(14,'20260014','Kabir Malhotra',52,97,69,14,'admin','2025-02-14 15:38:00.000000','admin','2025-02-14 10:34:00.000000'),(15,'20260015','Ritvik Agarwal',59,100,74,15,'admin','2025-03-15 16:45:00.000000','admin','2025-03-15 11:45:00.000000'),(16,'20260016','Ananya Kapoor',66,57,79,16,'admin','2025-04-16 09:52:00.000000','admin','2025-04-16 12:56:00.000000'),(17,'20260017','Diya Chauhan',73,60,84,17,'admin','2025-05-17 10:59:00.000000','admin','2025-05-17 13:07:00.000000'),(18,'20260018','Aadhya Das',80,63,89,18,'admin','2025-06-18 11:06:00.000000','admin','2025-06-18 14:18:00.000000'),(19,'20260019','Ira Nair',87,66,94,19,'admin','2025-07-19 12:13:00.000000','admin','2025-07-19 15:29:00.000000'),(20,'20260020','Saanvi Pillai',94,69,99,20,'admin','2025-08-20 13:20:00.000000','admin','2025-08-20 16:40:00.000000'),(21,'20260021','Myra Saxena',52,72,53,21,'admin','2025-09-21 14:27:00.000000','admin','2025-09-21 10:51:00.000000'),(22,'20260022','Pari Tiwari',59,75,58,22,'admin','2025-10-22 15:34:00.000000','admin','2025-10-22 11:02:00.000000'),(23,'20260023','Kiara Bansal',66,78,63,23,'admin','2025-11-23 16:41:00.000000','admin','2025-11-23 12:13:00.000000'),(24,'20260024','Riya Goyal',73,81,68,24,'admin','2025-12-24 09:48:00.000000','admin','2025-12-24 13:24:00.000000'),(25,'20260025','Meera Desai',80,84,73,25,'admin','2025-01-25 10:55:00.000000','admin','2025-01-25 14:35:00.000000');
 /*!40000 ALTER TABLE `st_marksheet` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `st_movie`
+--
+
+DROP TABLE IF EXISTS `st_movie`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `st_movie` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
+  `genre` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
+  `duration` int DEFAULT NULL,
+  `rating` double DEFAULT NULL,
+  `created_by` varchar(50) DEFAULT NULL,
+  `created_datetime` datetime(6) DEFAULT NULL,
+  `modified_by` varchar(50) DEFAULT NULL,
+  `modified_datetime` datetime(6) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=28 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `st_movie`
+--
+
+LOCK TABLES `st_movie` WRITE;
+/*!40000 ALTER TABLE `st_movie` DISABLE KEYS */;
+INSERT INTO `st_movie` VALUES (1,'3 Idiots','Comedy',170,8.4,'root','2026-12-21 18:26:55.000000','root','2026-12-21 18:26:55.000000'),(2,'Dangal','Drama',161,8.3,'root','2026-12-21 18:26:55.000000','root','2026-12-21 18:26:55.000000'),(3,'Sholay','Action',204,8.1,'root','2026-12-21 18:26:55.000000','root','2026-12-21 18:26:55.000000'),(4,'PK','Comedy',153,8.1,'root','2026-12-21 18:26:55.000000','abc@gmail.com','2026-12-22 09:44:32.739000'),(5,'Drishyam','Thriller',163,8.2,'root','2026-12-21 18:26:55.000000','root','2026-12-21 18:26:55.000000'),(6,'Pathaan','Action',146,5.8,'root','2026-12-21 18:26:55.000000','root','2026-12-21 18:26:55.000000'),(7,'Jawan','Action',169,7,'root','2026-12-21 18:26:55.000000','root','2026-12-21 18:26:55.000000'),(8,'Kantara','Thriller',148,8.2,'root','2026-12-21 18:26:55.000000','root','2026-12-21 18:26:55.000000'),(9,'Bahubali','Fantasy',159,8,'root','2026-12-21 18:26:55.000000','root','2026-12-21 18:26:55.000000'),(10,'RRR','Action',187,7.8,'root','2026-12-21 18:26:55.000000','root','2026-12-21 18:26:55.000000'),(11,'KGF Chapter 1','Action',156,8.2,'root','2026-12-21 18:26:55.000000','root','2026-12-21 18:26:55.000000'),(12,'KGF Chapter 2','Action',168,8.3,'root','2026-12-21 18:26:55.000000','root','2026-12-21 18:26:55.000000'),(13,'Stree','Horror',128,7.5,'root','2026-12-21 18:26:55.000000','root','2026-12-21 18:26:55.000000'),(14,'Bhool Bhulaiyaa','Horror',159,7.4,'root','2026-12-21 18:26:55.000000','root','2026-12-21 18:26:55.000000'),(15,'Chhichhore','Comedy',143,8.3,'root','2026-12-21 18:26:55.000000','root','2026-12-21 18:26:55.000000'),(16,'Chak De India','Sports',153,8.1,'root','2026-12-21 18:26:55.000000','root','2026-12-21 18:26:55.000000'),(17,'Swades','Drama',210,8.2,'root','2026-12-21 18:26:55.000000','root','2026-12-21 18:26:55.000000'),(18,'Lagaan','Sports',224,8.1,'root','2026-12-21 18:26:55.000000','root','2026-12-21 18:26:55.000000'),(19,'Sita Ramam','Romance',163,8.5,'root','2026-12-21 18:26:55.000000','root','2026-12-21 18:26:55.000000'),(20,'Jab We Met','Romance',138,7.9,'root','2026-12-21 18:26:55.000000','root','2026-12-21 18:26:55.000000'),(21,'Interstellar','Sci-Fi',169,8.7,'root','2026-12-21 18:26:55.000000','root','2026-12-21 18:26:55.000000'),(22,'Inception','Sci-Fi',148,8.8,'root','2026-12-21 18:26:55.000000','root','2026-12-21 18:26:55.000000'),(23,'Titanic','Romance',194,7.9,'root','2026-12-21 18:26:55.000000','root','2026-12-21 18:26:55.000000'),(24,'Avatar','Fantasy',162,7.9,'root','2026-12-21 18:26:55.000000','root','2026-12-21 18:26:55.000000'),(25,'The Conjuring','Horror',112,7.5,'root','2026-12-21 18:26:55.000000','root','2026-12-21 18:26:55.000000'),(27,'ramji','Drama',120,4.5,'abc@gmail.com','2026-12-22 09:50:03.982000','abc@gmail.com','2026-12-22 09:50:03.982000');
+/*!40000 ALTER TABLE `st_movie` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `st_order`
+--
+
+DROP TABLE IF EXISTS `st_order`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `st_order` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `created_by` varchar(50) DEFAULT NULL,
+  `created_datetime` datetime(6) DEFAULT NULL,
+  `modified_by` varchar(50) DEFAULT NULL,
+  `modified_datetime` datetime(6) DEFAULT NULL,
+  `amount` bigint DEFAULT NULL,
+  `order_date` datetime(6) DEFAULT NULL,
+  `status` varchar(50) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `st_order`
+--
+
+LOCK TABLES `st_order` WRITE;
+/*!40000 ALTER TABLE `st_order` DISABLE KEYS */;
+/*!40000 ALTER TABLE `st_order` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -535,7 +715,7 @@ CREATE TABLE `st_user` (
 
 LOCK TABLES `st_user` WRITE;
 /*!40000 ALTER TABLE `st_user` DISABLE KEYS */;
-INSERT INTO `st_user` VALUES (1,'Nitin','Sharma','abc@gmail.com','123','2008-09-01 05:30:00.000000','Male','9984621001','9984621026',1,'Admin',6,'2026-12-20 12:27:28','Active',0,'admin','2025-08-08 09:56:00.000000','abc@gmail.com','2026-12-20 12:27:27.847000'),(2,'Vihaan','Gupta','vihaan@gmail.com','123','1999-04-04 00:00:00.000000','Male','9910000004','9900000004',2,'Student',7,'2026-12-20 12:32:46','Active',0,'admin','2025-04-04 13:28:00.000000','vihaan@gmail.com','2026-12-20 12:32:45.711000'),(3,'Aditya','Patel','aditya@gmail.com','123','1998-03-02 05:30:00.000000','Male','9910000003','9900000003',3,'College',8,'2026-12-20 12:33:19','Active',0,'admin','2025-03-03 12:21:00.000000','aditya@gmail.com','2026-12-20 12:33:19.361000'),(4,'Vivaan','Verma','vivaan@gmail.com','123','2008-02-05 05:30:00.000000','Male','9910000002','9900000002',4,'KIOSK',9,'2026-12-20 12:34:36','Active',0,'admin','2025-02-02 11:14:00.000000','vivaan@gmail.com','2026-12-20 12:34:36.149000'),(5,'Arohi','Singh','Arohi@gmail.com','123','2000-05-05 00:00:00.000000','Female','9910000005','9900000005',3,'College',NULL,'2026-11-25 13:55:01','Active',0,'admin','2025-05-05 14:35:00.000000','abc@gmail.com','2026-12-19 18:05:32.734000'),(6,'Sai','Jain','sai@gmail.com','123','2001-06-06 00:00:00.000000','Male','99100000006','99000000006',2,'Student',NULL,'2026-11-06 08:18:00','Active',0,'admin','2025-06-06 15:42:00.000000','admin','2025-06-06 16:06:00.000000'),(7,'Reyansh','Kumar','reyansh@gmail.com','123','2002-07-07 00:00:00.000000','Female','99100000007','99000000007',4,'KIOSK',NULL,'2026-11-07 08:21:00','Active',0,'admin','2025-07-07 16:49:00.000000','admin','2025-07-07 10:17:00.000000'),(8,'Aarav','Sharma','aarav@gmail.com','123','2008-11-12 05:30:00.000000','Female','9910000001','9900000001',2,'Student',NULL,'2026-11-02 12:29:40','Active',0,'admin','2025-01-01 10:07:00.000000','root@sunilos.com','2026-11-25 12:44:01.458000'),(9,'Krishna','Mehta','krishna@gmail.com','123','2004-09-09 00:00:00.000000','Female','99100000009','99000000009',2,'Student',NULL,'2026-11-09 08:27:00','Inactive',0,'admin','2025-09-09 10:03:00.000000','admin','2025-09-09 12:39:00.000000'),(10,'Ishaan','Rao','ishaan@gmail.com','123','2005-10-10 00:00:00.000000','Male','99100000010','99000000010',3,'College',NULL,'2026-11-10 08:30:00','Active',0,'admin','2025-10-10 11:10:00.000000','admin','2025-10-10 13:50:00.000000'),(11,'Shaurya','Mishra','shaurya@gmail.com','123','2006-11-11 00:00:00.000000','Female','99100000011','99000000011',4,'KIOSK',NULL,'2026-11-11 08:33:00','Active',0,'admin','2025-11-11 12:17:00.000000','admin','2025-11-11 14:01:00.000000'),(12,'Atharv','Shah','atharv@gmail.com','123','2007-12-12 00:00:00.000000','Male','99100000012','99000000012',1,'Admin',NULL,'2026-11-12 08:36:00','Active',0,'admin','2025-12-12 13:24:00.000000','admin','2025-12-12 15:12:00.000000'),(13,'Dhruv','Yadav','dhruv@gmail.com','123','2008-01-13 00:00:00.000000','Female','99100000013','99000000013',3,'College',NULL,'2026-11-13 08:39:00','Active',0,'admin','2025-01-13 14:31:00.000000','admin','2025-01-13 16:23:00.000000'),(14,'Kabir','Malhotra','kabir@gmail.com','123','2009-02-14 00:00:00.000000','Male','99100000014','99000000014',2,'Student',NULL,'2026-11-14 08:42:00','Inactive',0,'admin','2025-02-14 15:38:00.000000','admin','2025-02-14 10:34:00.000000'),(15,'Ritvik','Agarwal','ritvik@gmail.com','123','1995-03-15 00:00:00.000000','Female','99100000015','99000000015',4,'KIOSK',NULL,'2026-11-15 08:45:00','Active',0,'admin','2025-03-15 16:45:00.000000','admin','2025-03-15 11:45:00.000000'),(16,'Ananya','Kapoor','ananya@gmail.com','123','1996-04-16 00:00:00.000000','Male','99100000016','99000000016',1,'Admin',NULL,'2026-11-16 08:48:00','Active',0,'admin','2025-04-16 09:52:00.000000','admin','2025-04-16 12:56:00.000000'),(17,'Diya','Chauhan','diya@gmail.com','123','1997-05-17 00:00:00.000000','Female','99100000017','99000000017',2,'Student',NULL,'2026-11-17 08:51:00','Active',0,'admin','2025-05-17 10:59:00.000000','admin','2025-05-17 13:07:00.000000'),(18,'Aadhya','Das','aadhya@gmail.com','123','1998-06-18 00:00:00.000000','Male','99100000018','99000000018',3,'College',NULL,'2026-11-18 08:54:00','Active',0,'admin','2025-06-18 11:06:00.000000','admin','2025-06-18 14:18:00.000000'),(19,'Ira','Nair','ira@gmail.com','123','1999-07-19 00:00:00.000000','Female','99100000019','99000000019',4,'KIOSK',NULL,'2026-11-19 08:57:00','Inactive',0,'admin','2025-07-19 12:13:00.000000','admin','2025-07-19 15:29:00.000000'),(20,'Saanvi','Pillai','saanvi@gmail.com','123','2000-08-20 00:00:00.000000','Male','99100000020','99000000020',1,'Admin',NULL,'2026-11-20 08:00:00','Active',0,'admin','2025-08-20 13:20:00.000000','admin','2025-08-20 16:40:00.000000'),(21,'Myra','Saxena','myra@gmail.com','123','2001-09-21 00:00:00.000000','Female','99100000021','99000000021',3,'College',NULL,'2026-11-21 08:03:00','Active',0,'admin','2025-09-21 14:27:00.000000','admin','2025-09-21 10:51:00.000000'),(22,'Pari','Tiwari','pari@gmail.com','123','2002-10-22 00:00:00.000000','Male','99100000022','99000000022',2,'Student',NULL,'2026-11-22 08:06:00','Active',0,'admin','2025-10-22 15:34:00.000000','admin','2025-10-22 11:02:00.000000'),(23,'Kiara','Bansal','kiara@gmail.com','123','2003-11-23 00:00:00.000000','Female','99100000023','99000000023',4,'KIOSK',NULL,'2026-11-26 10:44:17','Active',0,'admin','2025-11-23 16:41:00.000000','kiara@gmail.com','2026-11-26 10:44:16.782000'),(24,'Riya','Goyal','riya@gmail.com','123','2004-12-24 00:00:00.000000','Male','99100000024','99000000024',1,'Admin',NULL,'2026-11-24 08:12:00','Inactive',0,'admin','2025-12-24 09:48:00.000000','admin','2025-12-24 13:24:00.000000'),(25,'Meera','Desai','meera@gmail.com','123','2005-01-25 00:00:00.000000','Female','99100000025','99000000025',3,'College',NULL,'2026-11-25 08:15:00','Active',0,'admin','2025-01-25 10:55:00.000000','admin','2025-01-25 14:35:00.000000'),(26,'Ram','Sharma','ram@gmail.com','123','2026-11-01 05:30:00.000000','Male','9999394554',NULL,2,'Student',NULL,'2026-11-23 07:56:34','Inactive',0,'root@sunilos.com','2026-11-23 07:55:24.271000','ram@gmail.com','2026-11-23 07:56:34.106000'),(29,'Rinky','Sharma','rinky2090@gmail.com','Nit@240664','1990-11-20 05:30:00.000000','Female','9826485742',NULL,2,'Student',NULL,NULL,'Inactive',0,'Self Registration','2026-11-27 22:03:35.238000','Self Registration','2026-11-27 22:03:35.239000'),(30,'Rinky','Sharma','rinky2090@gmail.com','Nit@240664','1990-11-20 05:30:00.000000','Female','9826485742',NULL,2,'Student',NULL,NULL,'Inactive',0,'Self Registration','2026-11-27 22:03:39.913000','Self Registration','2026-11-27 22:03:39.913000');
+INSERT INTO `st_user` VALUES (1,'Nitin','Sharma','abc@gmail.com','123','2008-09-01 05:30:00.000000','Male','9984621001','9984621026',1,'Admin',6,'2026-12-22 10:38:02','Active',0,'admin','2025-08-08 09:56:00.000000','abc@gmail.com','2026-12-22 10:38:02.128000'),(2,'Vihaan','Gupta','vihaan@gmail.com','123','1999-04-04 00:00:00.000000','Male','9910000004','9900000004',2,'Student',7,'2026-12-21 16:59:39','Active',0,'admin','2025-04-04 13:28:00.000000','vihaan@gmail.com','2026-12-21 16:59:38.970000'),(3,'Aditya','Patel','aditya@gmail.com','123','1998-03-02 05:30:00.000000','Male','9910000003','9900000003',3,'College',8,'2026-12-21 17:00:03','Active',0,'admin','2025-03-03 12:21:00.000000','aditya@gmail.com','2026-12-21 17:00:02.820000'),(4,'Vivaan','Verma','vivaan@gmail.com','123','2008-02-05 05:30:00.000000','Male','9910000002','9900000002',4,'KIOSK',9,'2026-12-20 12:34:36','Active',0,'admin','2025-02-02 11:14:00.000000','vivaan@gmail.com','2026-12-20 12:34:36.149000'),(5,'Arohi','Singh','Arohi@gmail.com','123','2000-05-05 00:00:00.000000','Female','9910000005','9900000005',3,'College',NULL,'2026-11-25 13:55:01','Active',0,'admin','2025-05-05 14:35:00.000000','abc@gmail.com','2026-12-19 18:05:32.734000'),(6,'Sai','Jain','sai@gmail.com','123','2001-06-06 00:00:00.000000','Male','99100000006','99000000006',2,'Student',NULL,'2026-11-06 08:18:00','Active',0,'admin','2025-06-06 15:42:00.000000','admin','2025-06-06 16:06:00.000000'),(7,'Reyansh','Kumar','reyansh@gmail.com','123','2002-07-07 00:00:00.000000','Female','99100000007','99000000007',4,'KIOSK',NULL,'2026-11-07 08:21:00','Active',0,'admin','2025-07-07 16:49:00.000000','admin','2025-07-07 10:17:00.000000'),(8,'Aarav','Sharma','aarav@gmail.com','123','2008-11-12 05:30:00.000000','Female','9910000001','9900000001',2,'Student',NULL,'2026-11-02 12:29:40','Active',0,'admin','2025-01-01 10:07:00.000000','root@sunilos.com','2026-11-25 12:44:01.458000'),(9,'Krishna','Mehta','krishna@gmail.com','123','2004-09-09 00:00:00.000000','Female','99100000009','99000000009',2,'Student',NULL,'2026-11-09 08:27:00','Inactive',0,'admin','2025-09-09 10:03:00.000000','admin','2025-09-09 12:39:00.000000'),(10,'Ishaan','Rao','ishaan@gmail.com','123','2005-10-10 00:00:00.000000','Male','99100000010','99000000010',3,'College',NULL,'2026-11-10 08:30:00','Active',0,'admin','2025-10-10 11:10:00.000000','admin','2025-10-10 13:50:00.000000'),(11,'Shaurya','Mishra','shaurya@gmail.com','123','2006-11-11 00:00:00.000000','Female','99100000011','99000000011',4,'KIOSK',NULL,'2026-11-11 08:33:00','Active',0,'admin','2025-11-11 12:17:00.000000','admin','2025-11-11 14:01:00.000000'),(12,'Atharv','Shah','atharv@gmail.com','123','2007-12-12 00:00:00.000000','Male','99100000012','99000000012',1,'Admin',NULL,'2026-11-12 08:36:00','Active',0,'admin','2025-12-12 13:24:00.000000','admin','2025-12-12 15:12:00.000000'),(13,'Dhruv','Yadav','dhruv@gmail.com','123','2008-01-13 00:00:00.000000','Female','99100000013','99000000013',3,'College',NULL,'2026-11-13 08:39:00','Active',0,'admin','2025-01-13 14:31:00.000000','admin','2025-01-13 16:23:00.000000'),(14,'Kabir','Malhotra','kabir@gmail.com','123','2009-02-14 00:00:00.000000','Male','99100000014','99000000014',2,'Student',NULL,'2026-11-14 08:42:00','Inactive',0,'admin','2025-02-14 15:38:00.000000','admin','2025-02-14 10:34:00.000000'),(15,'Ritvik','Agarwal','ritvik@gmail.com','123','1995-03-15 00:00:00.000000','Female','99100000015','99000000015',4,'KIOSK',NULL,'2026-11-15 08:45:00','Active',0,'admin','2025-03-15 16:45:00.000000','admin','2025-03-15 11:45:00.000000'),(16,'Ananya','Kapoor','ananya@gmail.com','123','1996-04-16 00:00:00.000000','Male','99100000016','99000000016',1,'Admin',NULL,'2026-11-16 08:48:00','Active',0,'admin','2025-04-16 09:52:00.000000','admin','2025-04-16 12:56:00.000000'),(17,'Diya','Chauhan','diya@gmail.com','123','1997-05-17 00:00:00.000000','Female','99100000017','99000000017',2,'Student',NULL,'2026-11-17 08:51:00','Active',0,'admin','2025-05-17 10:59:00.000000','admin','2025-05-17 13:07:00.000000'),(18,'Aadhya','Das','aadhya@gmail.com','123','1998-06-18 00:00:00.000000','Male','99100000018','99000000018',3,'College',NULL,'2026-11-18 08:54:00','Active',0,'admin','2025-06-18 11:06:00.000000','admin','2025-06-18 14:18:00.000000'),(19,'Ira','Nair','ira@gmail.com','123','1999-07-19 00:00:00.000000','Female','99100000019','99000000019',4,'KIOSK',NULL,'2026-11-19 08:57:00','Inactive',0,'admin','2025-07-19 12:13:00.000000','admin','2025-07-19 15:29:00.000000'),(20,'Saanvi','Pillai','saanvi@gmail.com','123','2000-08-20 00:00:00.000000','Male','99100000020','99000000020',1,'Admin',NULL,'2026-11-20 08:00:00','Active',0,'admin','2025-08-20 13:20:00.000000','admin','2025-08-20 16:40:00.000000'),(21,'Myra','Saxena','myra@gmail.com','123','2001-09-21 00:00:00.000000','Female','99100000021','99000000021',3,'College',NULL,'2026-11-21 08:03:00','Active',0,'admin','2025-09-21 14:27:00.000000','admin','2025-09-21 10:51:00.000000'),(22,'Pari','Tiwari','pari@gmail.com','123','2002-10-22 00:00:00.000000','Male','99100000022','99000000022',2,'Student',NULL,'2026-11-22 08:06:00','Active',0,'admin','2025-10-22 15:34:00.000000','admin','2025-10-22 11:02:00.000000'),(23,'Kiara','Bansal','kiara@gmail.com','123','2003-11-23 00:00:00.000000','Female','99100000023','99000000023',4,'KIOSK',NULL,'2026-11-26 10:44:17','Active',0,'admin','2025-11-23 16:41:00.000000','kiara@gmail.com','2026-11-26 10:44:16.782000'),(24,'Riya','Goyal','riya@gmail.com','123','2004-12-24 00:00:00.000000','Male','99100000024','99000000024',1,'Admin',NULL,'2026-11-24 08:12:00','Inactive',0,'admin','2025-12-24 09:48:00.000000','admin','2025-12-24 13:24:00.000000'),(25,'Meera','Desai','meera@gmail.com','123','2005-01-25 00:00:00.000000','Female','99100000025','99000000025',3,'College',NULL,'2026-11-25 08:15:00','Active',0,'admin','2025-01-25 10:55:00.000000','admin','2025-01-25 14:35:00.000000'),(26,'Ram','Sharma','ram@gmail.com','123','2026-11-01 05:30:00.000000','Male','9999394554',NULL,2,'Student',NULL,'2026-11-23 07:56:34','Inactive',0,'root@sunilos.com','2026-11-23 07:55:24.271000','ram@gmail.com','2026-11-23 07:56:34.106000'),(29,'Rinky','Sharma','rinky2090@gmail.com','Nit@240664','1990-11-20 05:30:00.000000','Female','9826485742',NULL,2,'Student',NULL,NULL,'Inactive',0,'Self Registration','2026-11-27 22:03:35.238000','Self Registration','2026-11-27 22:03:35.239000'),(30,'Rinky','Sharma','rinky2090@gmail.com','Nit@240664','1990-11-20 05:30:00.000000','Female','9826485742',NULL,2,'Student',NULL,NULL,'Inactive',0,'Self Registration','2026-11-27 22:03:39.913000','Self Registration','2026-11-27 22:03:39.913000');
 /*!40000 ALTER TABLE `st_user` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -557,6 +737,8 @@ CREATE TABLE `st_vehicle` (
   `created_datetime` datetime(6) DEFAULT NULL,
   `modified_by` varchar(50) DEFAULT NULL,
   `modified_datetime` datetime(6) DEFAULT NULL,
+  `number` varchar(50) DEFAULT NULL,
+  `type` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=27 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -567,8 +749,97 @@ CREATE TABLE `st_vehicle` (
 
 LOCK TABLES `st_vehicle` WRITE;
 /*!40000 ALTER TABLE `st_vehicle` DISABLE KEYS */;
-INSERT INTO `st_vehicle` VALUES (1,'MP09AB1001','Tata','Nexon','White',2024,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000'),(2,'MP09AB1002','Hyundai','Creta','Black',2025,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000'),(3,'MP09AB1003','Maruti Suzuki','Swift','Red',2023,'root','2026-12-08 16:44:43.000000','abc@gmail.com','2026-12-08 16:48:01.410000'),(4,'MP09AB1004','Mahindra','Thar','Black',2024,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000'),(5,'MP09AB1005','Honda','City','Silver',2022,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000'),(6,'MP09AB1006','Toyota','Fortuner','White',2025,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000'),(7,'MP09AB1007','Kia','Seltos','Blue',2024,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000'),(8,'MP09AB1008','Tata','Punch','Orange',2023,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000'),(9,'MP09AB1009','Maruti Suzuki','Baleno','Blue',2024,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000'),(10,'MP09AB1010','Hyundai','Venue','Grey',2025,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000'),(11,'MP09AB1011','Mahindra','Scorpio','White',2022,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000'),(12,'MP09AB1012','Toyota','Innova Crysta','Silver',2023,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000'),(13,'MP09AB1013','Honda','Amaze','Red',2024,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000'),(14,'MP09AB1014','Kia','Sonet','Black',2025,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000'),(15,'MP09AB1015','Tata','Harrier','Grey',2024,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000'),(16,'MP09AB1016','Maruti Suzuki','Brezza','White',2023,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000'),(17,'MP09AB1017','Hyundai','i20','Red',2022,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000'),(18,'MP09AB1018','Mahindra','XUV700','Blue',2025,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000'),(19,'MP09AB1019','Toyota','Glanza','Silver',2024,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000'),(20,'MP09AB1020','Skoda','Slavia','Black',2023,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000'),(21,'MP09AB1021','Volkswagen','Virtus','White',2025,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000'),(22,'MP09AB1022','MG','Hector','Grey',2024,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000'),(23,'MP09AB1023','Renault','Kiger','Blue',2022,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000'),(24,'MP09AB1024','Nissan','Magnite','Red',2023,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000'),(25,'MP09AB1025','Tata','Safari','Black',2025,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000');
+INSERT INTO `st_vehicle` VALUES (1,'MP09AB1001','Tata','Nexon','White',2024,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000',NULL,NULL),(2,'MP09AB1002','Hyundai','Creta','Black',2025,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000',NULL,NULL),(3,'MP09AB1003','Maruti Suzuki','Swift','Red',2023,'root','2026-12-08 16:44:43.000000','abc@gmail.com','2026-12-08 16:48:01.410000',NULL,NULL),(4,'MP09AB1004','Mahindra','Thar','Black',2024,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000',NULL,NULL),(5,'MP09AB1005','Honda','City','Silver',2022,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000',NULL,NULL),(6,'MP09AB1006','Toyota','Fortuner','White',2025,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000',NULL,NULL),(7,'MP09AB1007','Kia','Seltos','Blue',2024,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000',NULL,NULL),(8,'MP09AB1008','Tata','Punch','Orange',2023,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000',NULL,NULL),(9,'MP09AB1009','Maruti Suzuki','Baleno','Blue',2024,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000',NULL,NULL),(10,'MP09AB1010','Hyundai','Venue','Grey',2025,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000',NULL,NULL),(11,'MP09AB1011','Mahindra','Scorpio','White',2022,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000',NULL,NULL),(12,'MP09AB1012','Toyota','Innova Crysta','Silver',2023,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000',NULL,NULL),(13,'MP09AB1013','Honda','Amaze','Red',2024,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000',NULL,NULL),(14,'MP09AB1014','Kia','Sonet','Black',2025,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000',NULL,NULL),(15,'MP09AB1015','Tata','Harrier','Grey',2024,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000',NULL,NULL),(16,'MP09AB1016','Maruti Suzuki','Brezza','White',2023,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000',NULL,NULL),(17,'MP09AB1017','Hyundai','i20','Red',2022,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000',NULL,NULL),(18,'MP09AB1018','Mahindra','XUV700','Blue',2025,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000',NULL,NULL),(19,'MP09AB1019','Toyota','Glanza','Silver',2024,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000',NULL,NULL),(20,'MP09AB1020','Skoda','Slavia','Black',2023,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000',NULL,NULL),(21,'MP09AB1021','Volkswagen','Virtus','White',2025,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000',NULL,NULL),(22,'MP09AB1022','MG','Hector','Grey',2024,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000',NULL,NULL),(23,'MP09AB1023','Renault','Kiger','Blue',2022,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000',NULL,NULL),(24,'MP09AB1024','Nissan','Magnite','Red',2023,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000',NULL,NULL),(25,'MP09AB1025','Tata','Safari','Black',2025,'root','2026-12-08 16:44:43.000000','root','2026-12-08 16:44:43.000000',NULL,NULL);
 /*!40000 ALTER TABLE `st_vehicle` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `st_voice`
+--
+
+DROP TABLE IF EXISTS `st_voice`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `st_voice` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `created_by` varchar(50) DEFAULT NULL,
+  `created_datetime` datetime(6) DEFAULT NULL,
+  `modified_by` varchar(50) DEFAULT NULL,
+  `modified_datetime` datetime(6) DEFAULT NULL,
+  `command_name` varchar(50) DEFAULT NULL,
+  `language` varchar(50) DEFAULT NULL,
+  `response` varchar(50) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `st_voice`
+--
+
+LOCK TABLES `st_voice` WRITE;
+/*!40000 ALTER TABLE `st_voice` DISABLE KEYS */;
+/*!40000 ALTER TABLE `st_voice` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `st_water`
+--
+
+DROP TABLE IF EXISTS `st_water`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `st_water` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `created_by` varchar(50) DEFAULT NULL,
+  `created_datetime` datetime(6) DEFAULT NULL,
+  `modified_by` varchar(50) DEFAULT NULL,
+  `modified_datetime` datetime(6) DEFAULT NULL,
+  `code` varchar(50) DEFAULT NULL,
+  `level` bigint DEFAULT NULL,
+  `location` varchar(50) DEFAULT NULL,
+  `status` varchar(255) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `st_water`
+--
+
+LOCK TABLES `st_water` WRITE;
+/*!40000 ALTER TABLE `st_water` DISABLE KEYS */;
+/*!40000 ALTER TABLE `st_water` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `st_weather`
+--
+
+DROP TABLE IF EXISTS `st_weather`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `st_weather` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `created_by` varchar(50) DEFAULT NULL,
+  `created_datetime` datetime(6) DEFAULT NULL,
+  `modified_by` varchar(50) DEFAULT NULL,
+  `modified_datetime` datetime(6) DEFAULT NULL,
+  `code` varchar(50) DEFAULT NULL,
+  `name` varchar(50) DEFAULT NULL,
+  `status` varchar(50) DEFAULT NULL,
+  `temp` bigint DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `st_weather`
+--
+
+LOCK TABLES `st_weather` WRITE;
+/*!40000 ALTER TABLE `st_weather` DISABLE KEYS */;
+/*!40000 ALTER TABLE `st_weather` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
@@ -580,4 +851,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-20 12:39:16
+-- Dump completed on 2026-12-22 10:40:29
