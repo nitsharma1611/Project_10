@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SQL aliases match JavaBean getter names; compatible with JasperReports 6.x classic JRXML. -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Role" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" whenNoDataType="AllSectionsNoDetail" uuid="3a260d58-7043-4375-ab3d-18312ddabbf9">
+ <property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+ <parameter name="createdBy" class="java.lang.String"/>
+ <queryString language="SQL"><![CDATA[SELECT id, name, description
+FROM orsproject10.st_role
+ORDER BY id]]></queryString>
+ <field name="id" class="java.lang.Long"><property name="com.jaspersoft.studio.field.label" value="id"/><property name="com.jaspersoft.studio.field.tree.path" value="st_role"/></field>
+ <field name="name" class="java.lang.String"><property name="com.jaspersoft.studio.field.label" value="name"/><property name="com.jaspersoft.studio.field.tree.path" value="st_role"/></field>
+ <field name="description" class="java.lang.String"><property name="com.jaspersoft.studio.field.label" value="description"/><property name="com.jaspersoft.studio.field.tree.path" value="st_role"/></field>
+ <title><band height="54" splitType="Stretch">
+  <staticText>
+  <reportElement x="0" y="0" width="555" height="45" uuid="f0607e5f-0538-4b9e-a4d7-55ba7481a94a" forecolor="#203D54"/>
+  <box leftPadding="5" rightPadding="5"/>
+  <textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="SansSerif" size="20" isBold="true"/></textElement>
+  <text><![CDATA[Role Report]]></text>
+ </staticText>
+ </band></title>
+ <columnHeader><band height="32" splitType="Prevent">
+  <staticText>
+  <reportElement x="0" y="0" width="66" height="32" uuid="f48dd3e6-a490-453c-9f74-8c87330f9ba3" mode="Opaque" backcolor="#26445B" forecolor="#FFFFFF"/>
+  <box leftPadding="5" rightPadding="5"/>
+  <textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="SansSerif" size="10" isBold="true"/></textElement>
+  <text><![CDATA[ID]]></text>
+ </staticText>
+<staticText>
+  <reportElement x="66" y="0" width="183" height="32" uuid="1fb74d9c-7917-4aa5-aa7a-07c5ca605470" mode="Opaque" backcolor="#26445B" forecolor="#FFFFFF"/>
+  <box leftPadding="5" rightPadding="5"/>
+  <textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="SansSerif" size="10" isBold="true"/></textElement>
+  <text><![CDATA[Name]]></text>
+ </staticText>
+<staticText>
+  <reportElement x="249" y="0" width="306" height="32" uuid="ad038485-9de8-4010-a6f0-72247c8406a1" mode="Opaque" backcolor="#26445B" forecolor="#FFFFFF"/>
+  <box leftPadding="5" rightPadding="5"/>
+  <textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="SansSerif" size="10" isBold="true"/></textElement>
+  <text><![CDATA[Description]]></text>
+ </staticText>
+ </band></columnHeader>
+ <detail><band height="26" splitType="Stretch">
+  <textField isStretchWithOverflow="true" isBlankWhenNull="true">
+  <reportElement x="0" y="0" width="66" height="26" uuid="d02cd2d5-102c-41a9-a84f-451810f801d3"/>
+  <box leftPadding="5" rightPadding="5" topPadding="3" bottomPadding="3"><bottomPen lineWidth="0.5" lineColor="#D8E0E6"/></box>
+  <textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="SansSerif" size="10"/></textElement>
+  <textFieldExpression><![CDATA[$F{id}]]></textFieldExpression>
+ </textField>
+<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+  <reportElement x="66" y="0" width="183" height="26" uuid="add8174b-93da-4d84-9422-e09896765547"/>
+  <box leftPadding="5" rightPadding="5" topPadding="3" bottomPadding="3"><bottomPen lineWidth="0.5" lineColor="#D8E0E6"/></box>
+  <textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="SansSerif" size="10"/></textElement>
+  <textFieldExpression><![CDATA[$F{name}]]></textFieldExpression>
+ </textField>
+<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+  <reportElement x="249" y="0" width="306" height="26" uuid="fbfff837-5cf7-4ef9-9caa-a11904f78b72"/>
+  <box leftPadding="5" rightPadding="5" topPadding="3" bottomPadding="3"><bottomPen lineWidth="0.5" lineColor="#D8E0E6"/></box>
+  <textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="SansSerif" size="10"/></textElement>
+  <textFieldExpression><![CDATA[$F{description}]]></textFieldExpression>
+ </textField>
+ </band></detail>
+ <pageFooter><band height="26">
+  <textField>
+   <reportElement x="0" y="0" width="555" height="22" uuid="5d5bc446-6ef0-4cb5-a06d-7e637eba9a5a"/>
+   <textElement textAlignment="Right" verticalAlignment="Middle"><font size="9"/></textElement>
+   <textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
+  </textField>
+ </band></pageFooter>
+</jasperReport>

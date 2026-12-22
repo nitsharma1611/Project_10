@@ -32,118 +32,156 @@ import net.sf.jasperreports.export.SimpleOutputStreamExporterOutput;
 @Transactional(readOnly = true)
 public class JasperReportService {
 
-	@PersistenceContext
-	private EntityManager entityManager;
+    @PersistenceContext
+    private EntityManager entityManager;
 
-	// Allowed Modules
-	private static final Map<String, String> REPORTS = Map.ofEntries(
+    // Compiled Report Cache
+    private final Map<String, JasperReport> reportCache =
+            new ConcurrentHashMap<>();
 
-			Map.entry("User", "UserDTO"), Map.entry("Role", "RoleDTO"), Map.entry("College", "CollegeDTO"),
-			Map.entry("Student", "StudentDTO"), Map.entry("Course", "CourseDTO"), Map.entry("Faculty", "FacultyDTO"),
-			Map.entry("Subject", "SubjectDTO"), Map.entry("TimeTable", "TimeTableDTO"),
-			Map.entry("Marksheet", "MarksheetDTO"), Map.entry("Employee", "EmployeeDTO"),
-			Map.entry("Library", "LibraryDTO"), Map.entry("Banking", "BankingDTO"), Map.entry("Product", "ProductDTO"),
-			Map.entry("Hospital", "HospitalDTO"), Map.entry("Vehicle", "VehicleDTO"),
-			Map.entry("MeritList", "MarksheetDTO"));
+    // Dynamic DTO Detection
+    private String getDtoName(String moduleName) {
 
-	// Compiled Report Cache
-	private final Map<String, JasperReport> reportCache = new ConcurrentHashMap<>();
+        String entityName = "MeritList".equals(moduleName)
+                ? "MarksheetDTO"
+                : moduleName + "DTO";
 
-	// Generate Report
-	public byte[] generateReport(String moduleName, String createdBy, String format) throws JRException {
+        return entityManager.getMetamodel()
+                .getEntities()
+                .stream()
+                .filter(entity -> entity.getJavaType()
+                        .getSimpleName()
+                        .equals(entityName))
+                .map(entity -> entity.getName())
+                .findFirst()
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Invalid report name"));
+    }
 
-		String dtoName = REPORTS.get(moduleName);
+    // Generate Report
+    public byte[] generateReport(String moduleName,
+            String createdBy, String format) throws JRException {
 
-		if (dtoName == null) {
+        // Validate Module Name
+        if (moduleName == null ||
+                !moduleName.matches("[A-Za-z][A-Za-z0-9]*")) {
 
-			throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Invalid report name");
-		}
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Invalid report name");
+        }
 
-		// Load and Compile JRXML
-		JasperReport jasperReport = getCompiledReport(moduleName);
+        // Dynamically Get DTO Name
+        String dtoName = getDtoName(moduleName);
 
-		// Fetch Data from Database
-		String hql = "FROM " + dtoName + " ORDER BY id";
+        // Load and Compile JRXML
+        JasperReport jasperReport = getCompiledReport(moduleName);
 
-		// Special Query for Merit List
-		if ("MeritList".equals(moduleName)) {
+        // Fetch Data from Database
+        String hql = "FROM " + dtoName + " ORDER BY id";
 
-			hql = "FROM MarksheetDTO " + "ORDER BY (physics + chemistry + maths) DESC";
-		}
+        // Special Query for Merit List
+        if ("MeritList".equals(moduleName)) {
 
-		List<?> list = entityManager.createQuery(hql).getResultList();
+            hql = "FROM " + dtoName
+                    + " ORDER BY (physics + chemistry + maths) DESC";
+        }
 
-		// Convert List into Jasper DataSource
-		JRBeanCollectionDataSource dataSource = new JRBeanCollectionDataSource(list);
+        List<?> list = entityManager.createQuery(hql)
+                .getResultList();
 
-		// Report Parameters
-		Map<String, Object> parameters = new HashMap<>();
+        // Convert List into Jasper DataSource
+        JRBeanCollectionDataSource dataSource =
+                new JRBeanCollectionDataSource(list);
 
-		parameters.put("createdBy", createdBy);
+        // Report Parameters
+        Map<String, Object> parameters = new HashMap<>();
 
-		// Fill Report
-		JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, parameters, dataSource);
+        parameters.put("createdBy", createdBy);
 
-		// Export Report
-		return exportReport(jasperPrint, format);
-	}
+        // Fill Report
+        JasperPrint jasperPrint = JasperFillManager.fillReport(
+                jasperReport, parameters, dataSource);
 
-	// Compile JRXML File
-	private JasperReport getCompiledReport(String moduleName) throws JRException {
+        // Export Report
+        return exportReport(jasperPrint, format);
+    }
 
-		JasperReport report = reportCache.get(moduleName);
+    // Compile JRXML File
+    private JasperReport getCompiledReport(String moduleName)
+            throws JRException {
 
-		if (report != null) {
-			return report;
-		}
+        JasperReport report = reportCache.get(moduleName);
 
-		String path = "/Jasper/" + moduleName + ".jrxml";
+        if (report != null) {
+            return report;
+        }
 
-		try (InputStream input = getClass().getResourceAsStream(path)) {
+        String path = "/Report/" + moduleName + ".jrxml";
 
-			if (input == null) {
+        try (InputStream input =
+                     getClass().getResourceAsStream(path)) {
 
-				throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Report template not found: " + moduleName);
-			}
+            if (input == null) {
 
-			report = JasperCompileManager.compileReport(input);
+                throw new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Report template not found: " + moduleName);
+            }
 
-			reportCache.put(moduleName, report);
+            report = JasperCompileManager.compileReport(input);
 
-			return report;
+            reportCache.put(moduleName, report);
 
-		} catch (IOException e) {
+            return report;
 
-			throw new JRException(e);
-		}
-	}
+        } catch (IOException e) {
 
-	// Export PDF or Word
-	private byte[] exportReport(JasperPrint jasperPrint, String format) throws JRException {
+            throw new JRException(e);
+        }
+    }
 
-		switch (format.toLowerCase(Locale.ROOT)) {
+    // Export PDF or Word
+    private byte[] exportReport(JasperPrint jasperPrint,
+            String format) throws JRException {
 
-		case "pdf":
+        if (format == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Invalid report format");
+        }
 
-			return JasperExportManager.exportReportToPdf(jasperPrint);
+        switch (format.toLowerCase(Locale.ROOT)) {
 
-		case "docx":
+        case "pdf":
 
-			ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+            return JasperExportManager.exportReportToPdf(
+                    jasperPrint);
 
-			JRDocxExporter exporter = new JRDocxExporter();
+        case "docx":
 
-			exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+            ByteArrayOutputStream outputStream =
+                    new ByteArrayOutputStream();
 
-			exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outputStream));
+            JRDocxExporter exporter = new JRDocxExporter();
 
-			exporter.exportReport();
+            exporter.setExporterInput(
+                    new SimpleExporterInput(jasperPrint));
 
-			return outputStream.toByteArray();
+            exporter.setExporterOutput(
+                    new SimpleOutputStreamExporterOutput(
+                            outputStream));
 
-		default:
+            exporter.exportReport();
 
-			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid report format");
-		}
-	}
+            return outputStream.toByteArray();
+
+        default:
+
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Invalid report format");
+        }
+    }
 }

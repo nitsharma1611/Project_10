@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SQL aliases match JavaBean getter names; classic JasperReports 6.x JRXML. -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="Bus" pageWidth="595" pageHeight="842" columnWidth="555"
+              leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20"
+              whenNoDataType="AllSectionsNoDetail" uuid="7d8f6295-aa25-46b8-914f-a83bde636887">
+    <property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+    <parameter name="createdBy" class="java.lang.String"/>
+    <queryString language="SQL"><![CDATA[SELECT id, bus_number AS busNumber, route, departure_time AS departureTime, capacity
+FROM orsproject10.st_bus
+ORDER BY id]]></queryString>
+    <field name="id" class="java.lang.Long">
+        <property name="com.jaspersoft.studio.field.label" value="id"/>
+        <property name="com.jaspersoft.studio.field.tree.path" value="st_bus"/>
+    </field>
+    <field name="busNumber" class="java.lang.String">
+        <property name="com.jaspersoft.studio.field.label" value="busNumber"/>
+        <property name="com.jaspersoft.studio.field.tree.path" value="st_bus"/>
+    </field>
+    <field name="route" class="java.lang.String">
+        <property name="com.jaspersoft.studio.field.label" value="route"/>
+        <property name="com.jaspersoft.studio.field.tree.path" value="st_bus"/>
+    </field>
+    <field name="departureTime" class="java.lang.Object">
+        <property name="com.jaspersoft.studio.field.label" value="departureTime"/>
+        <property name="com.jaspersoft.studio.field.tree.path" value="st_bus"/>
+    </field>
+    <field name="capacity" class="java.lang.Integer">
+        <property name="com.jaspersoft.studio.field.label" value="capacity"/>
+        <property name="com.jaspersoft.studio.field.tree.path" value="st_bus"/>
+    </field>
+    <title>
+        <band height="54" splitType="Stretch">
+            <staticText>
+                <reportElement x="0" y="0" width="555" height="45" uuid="246e33d8-c3f6-438e-b040-b46727af50d3" forecolor="#203D54"/>
+                <box leftPadding="5" rightPadding="5"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="20" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Bus Report]]></text>
+            </staticText>
+        </band>
+    </title>
+    <columnHeader>
+        <band height="32" splitType="Prevent">
+            <staticText>
+                <reportElement x="0" y="0" width="55" height="32" uuid="52bf95f2-dd9c-45dc-b518-4a5423aaf34a" mode="Opaque" backcolor="#26445B" forecolor="#FFFFFF"/>
+                <box leftPadding="5" rightPadding="5"/>
+                <textElement textAlignment="Left" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[ID]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="55" y="0" width="120" height="32" uuid="ca187fe3-fc78-43d4-820b-d34251934af2" mode="Opaque" backcolor="#26445B" forecolor="#FFFFFF"/>
+                <box leftPadding="5" rightPadding="5"/>
+                <textElement textAlignment="Left" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Bus Number]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="175" y="0" width="190" height="32" uuid="04f758aa-434c-44c9-9a7d-ab4c717cdbce" mode="Opaque" backcolor="#26445B" forecolor="#FFFFFF"/>
+                <box leftPadding="5" rightPadding="5"/>
+                <textElement textAlignment="Left" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Route]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="365" y="0" width="120" height="32" uuid="50fb7ab0-b920-4fcc-ab21-a341475204d2" mode="Opaque" backcolor="#26445B" forecolor="#FFFFFF"/>
+                <box leftPadding="5" rightPadding="5"/>
+                <textElement textAlignment="Left" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Departure Time]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="485" y="0" width="70" height="32" uuid="747ebfdb-172c-497c-a36b-b9a018d174c8" mode="Opaque" backcolor="#26445B" forecolor="#FFFFFF"/>
+                <box leftPadding="5" rightPadding="5"/>
+                <textElement textAlignment="Left" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Capacity]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+    <detail>
+        <band height="26" splitType="Stretch">
+            <textField isStretchWithOverflow="true" isBlankWhenNull="true">
+                <reportElement x="0" y="0" width="55" height="26" uuid="7b17a3ad-ece2-4a65-a000-cfaba1e0fe23"/>
+                <box leftPadding="5" rightPadding="5" topPadding="3" bottomPadding="3">
+                    <bottomPen lineWidth="0.5" lineColor="#D8E0E6"/>
+                </box>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{id}]]></textFieldExpression>
+            </textField>
+            <textField isStretchWithOverflow="true" isBlankWhenNull="true">
+                <reportElement x="55" y="0" width="120" height="26" uuid="95044c35-9586-43fd-ab63-a84b72a48dee"/>
+                <box leftPadding="5" rightPadding="5" topPadding="3" bottomPadding="3">
+                    <bottomPen lineWidth="0.5" lineColor="#D8E0E6"/>
+                </box>
+                <textElement textAlignment="Left" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{busNumber}]]></textFieldExpression>
+            </textField>
+            <textField isStretchWithOverflow="true" isBlankWhenNull="true">
+                <reportElement x="175" y="0" width="190" height="26" uuid="8626b838-e492-4f76-a7ef-ab3cc24d604b"/>
+                <box leftPadding="5" rightPadding="5" topPadding="3" bottomPadding="3">
+                    <bottomPen lineWidth="0.5" lineColor="#D8E0E6"/>
+                </box>
+                <textElement textAlignment="Left" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{route}]]></textFieldExpression>
+            </textField>
+            <textField isStretchWithOverflow="true" isBlankWhenNull="true">
+                <reportElement x="365" y="0" width="120" height="26" uuid="d0ff103a-5476-4bf2-baf4-53b9d4e4c039"/>
+                <box leftPadding="5" rightPadding="5" topPadding="3" bottomPadding="3">
+                    <bottomPen lineWidth="0.5" lineColor="#D8E0E6"/>
+                </box>
+                <textElement textAlignment="Left" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{departureTime} == null ? "" : $F{departureTime}.toString()]]></textFieldExpression>
+            </textField>
+            <textField isStretchWithOverflow="true" isBlankWhenNull="true">
+                <reportElement x="485" y="0" width="70" height="26" uuid="77bad531-fa6e-4b49-8a06-f34dbd43fd29"/>
+                <box leftPadding="5" rightPadding="5" topPadding="3" bottomPadding="3">
+                    <bottomPen lineWidth="0.5" lineColor="#D8E0E6"/>
+                </box>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{capacity}]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+    <pageFooter>
+        <band height="26">
+            <textField>
+                <reportElement x="0" y="0" width="555" height="22" uuid="d7274a57-c288-4d5d-8d0f-bb7aec00fa9b"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
+            </textField>
+        </band>
+    </pageFooter>
+</jasperReport>
