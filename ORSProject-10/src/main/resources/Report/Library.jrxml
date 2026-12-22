@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SQL aliases match JavaBean getter names; compatible with JasperReports 6.x classic JRXML. -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Library" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" whenNoDataType="AllSectionsNoDetail" uuid="57d012c8-96aa-47c1-8b00-c06f98f65c30">
+ <property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+ <parameter name="createdBy" class="java.lang.String"/>
+ <queryString language="SQL"><![CDATA[SELECT id, title, author, price, availabilty
+FROM orsproject10.st_library
+ORDER BY id]]></queryString>
+ <field name="id" class="java.lang.Long"><property name="com.jaspersoft.studio.field.label" value="id"/><property name="com.jaspersoft.studio.field.tree.path" value="st_library"/></field>
+ <field name="title" class="java.lang.String"><property name="com.jaspersoft.studio.field.label" value="title"/><property name="com.jaspersoft.studio.field.tree.path" value="st_library"/></field>
+ <field name="author" class="java.lang.String"><property name="com.jaspersoft.studio.field.label" value="author"/><property name="com.jaspersoft.studio.field.tree.path" value="st_library"/></field>
+ <field name="price" class="java.lang.Double"><property name="com.jaspersoft.studio.field.label" value="price"/><property name="com.jaspersoft.studio.field.tree.path" value="st_library"/></field>
+ <field name="availabilty" class="java.lang.Boolean"><property name="com.jaspersoft.studio.field.label" value="availabilty"/><property name="com.jaspersoft.studio.field.tree.path" value="st_library"/></field>
+ <title><band height="54" splitType="Stretch">
+  <staticText>
+  <reportElement x="0" y="0" width="555" height="45" uuid="b3000996-2d91-4f21-bdeb-910778dc993b" forecolor="#203D54"/>
+  <box leftPadding="5" rightPadding="5"/>
+  <textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="SansSerif" size="20" isBold="true"/></textElement>
+  <text><![CDATA[Library Report]]></text>
+ </staticText>
+ </band></title>
+ <columnHeader><band height="32" splitType="Prevent">
+  <staticText>
+  <reportElement x="0" y="0" width="51" height="32" uuid="c5fd3e1c-596d-4f4e-ac65-b14d4b89d49a" mode="Opaque" backcolor="#26445B" forecolor="#FFFFFF"/>
+  <box leftPadding="5" rightPadding="5"/>
+  <textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="SansSerif" size="10" isBold="true"/></textElement>
+  <text><![CDATA[ID]]></text>
+ </staticText>
+<staticText>
+  <reportElement x="51" y="0" width="142" height="32" uuid="a2e4250c-1347-4781-b27d-0ae6a95a6e93" mode="Opaque" backcolor="#26445B" forecolor="#FFFFFF"/>
+  <box leftPadding="5" rightPadding="5"/>
+  <textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="SansSerif" size="10" isBold="true"/></textElement>
+  <text><![CDATA[Title]]></text>
+ </staticText>
+<staticText>
+  <reportElement x="193" y="0" width="142" height="32" uuid="ca4594d9-7d49-4792-8f11-16e0f7a18526" mode="Opaque" backcolor="#26445B" forecolor="#FFFFFF"/>
+  <box leftPadding="5" rightPadding="5"/>
+  <textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="SansSerif" size="10" isBold="true"/></textElement>
+  <text><![CDATA[Author]]></text>
+ </staticText>
+<staticText>
+  <reportElement x="335" y="0" width="111" height="32" uuid="d4794ecd-4248-441e-92e3-cca1e1ecf2d0" mode="Opaque" backcolor="#26445B" forecolor="#FFFFFF"/>
+  <box leftPadding="5" rightPadding="5"/>
+  <textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="SansSerif" size="10" isBold="true"/></textElement>
+  <text><![CDATA[Price]]></text>
+ </staticText>
+<staticText>
+  <reportElement x="446" y="0" width="109" height="32" uuid="fff4ea45-735f-4d5e-a154-e60c26df2635" mode="Opaque" backcolor="#26445B" forecolor="#FFFFFF"/>
+  <box leftPadding="5" rightPadding="5"/>
+  <textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="SansSerif" size="10" isBold="true"/></textElement>
+  <text><![CDATA[Availability]]></text>
+ </staticText>
+ </band></columnHeader>
+ <detail><band height="26" splitType="Stretch">
+  <textField isStretchWithOverflow="true" isBlankWhenNull="true">
+  <reportElement x="0" y="0" width="51" height="26" uuid="356c4c85-3605-46fb-9496-085cf09ffc3e"/>
+  <box leftPadding="5" rightPadding="5" topPadding="3" bottomPadding="3"><bottomPen lineWidth="0.5" lineColor="#D8E0E6"/></box>
+  <textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="SansSerif" size="10"/></textElement>
+  <textFieldExpression><![CDATA[$F{id}]]></textFieldExpression>
+ </textField>
+<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+  <reportElement x="51" y="0" width="142" height="26" uuid="66a9a228-a5dd-4928-a6c0-d338de002fdc"/>
+  <box leftPadding="5" rightPadding="5" topPadding="3" bottomPadding="3"><bottomPen lineWidth="0.5" lineColor="#D8E0E6"/></box>
+  <textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="SansSerif" size="10"/></textElement>
+  <textFieldExpression><![CDATA[$F{title}]]></textFieldExpression>
+ </textField>
+<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+  <reportElement x="193" y="0" width="142" height="26" uuid="09f8cd02-ccbc-4a08-9010-4b87042be116"/>
+  <box leftPadding="5" rightPadding="5" topPadding="3" bottomPadding="3"><bottomPen lineWidth="0.5" lineColor="#D8E0E6"/></box>
+  <textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="SansSerif" size="10"/></textElement>
+  <textFieldExpression><![CDATA[$F{author}]]></textFieldExpression>
+ </textField>
+<textField isStretchWithOverflow="true" isBlankWhenNull="true" pattern="#,##0.00">
+  <reportElement x="335" y="0" width="111" height="26" uuid="b2ce47c6-d0c2-49dc-85d6-fe9a29aafd06"/>
+  <box leftPadding="5" rightPadding="5" topPadding="3" bottomPadding="3"><bottomPen lineWidth="0.5" lineColor="#D8E0E6"/></box>
+  <textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="SansSerif" size="10"/></textElement>
+  <textFieldExpression><![CDATA[$F{price}]]></textFieldExpression>
+ </textField>
+<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+  <reportElement x="446" y="0" width="109" height="26" uuid="dc5f31a3-49aa-445f-abce-588ffc532c9f"/>
+  <box leftPadding="5" rightPadding="5" topPadding="3" bottomPadding="3"><bottomPen lineWidth="0.5" lineColor="#D8E0E6"/></box>
+  <textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="SansSerif" size="10"/></textElement>
+  <textFieldExpression><![CDATA[$F{availabilty}]]></textFieldExpression>
+ </textField>
+ </band></detail>
+ <pageFooter><band height="26">
+  <textField>
+   <reportElement x="0" y="0" width="555" height="22" uuid="b2e44a0c-ac89-4a79-bd12-b0707e0db398"/>
+   <textElement textAlignment="Right" verticalAlignment="Middle"><font size="9"/></textElement>
+   <textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
+  </textField>
+ </band></pageFooter>
+</jasperReport>

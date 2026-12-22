@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SQL aliases match JavaBean getter names; compatible with JasperReports 6.x classic JRXML. -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="TimeTable" pageWidth="1191" pageHeight="842" orientation="Landscape" columnWidth="1151" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" whenNoDataType="AllSectionsNoDetail" uuid="1a0cbf84-346a-42cf-a66f-db44ca84a1a1">
+ <property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+ <parameter name="createdBy" class="java.lang.String"/>
+ <queryString language="SQL"><![CDATA[SELECT id, course_id AS courseId, course_name AS courseName, subject_id AS subjectId, subject_name AS subjectName, exam_date AS examDate, exam_time AS examTime, semester, description
+FROM orsproject10.st_timetable
+ORDER BY id]]></queryString>
+ <field name="id" class="java.lang.Long"><property name="com.jaspersoft.studio.field.label" value="id"/><property name="com.jaspersoft.studio.field.tree.path" value="st_timetable"/></field>
+ <field name="courseId" class="java.lang.Long"><property name="com.jaspersoft.studio.field.label" value="courseId"/><property name="com.jaspersoft.studio.field.tree.path" value="st_timetable"/></field>
+ <field name="courseName" class="java.lang.String"><property name="com.jaspersoft.studio.field.label" value="courseName"/><property name="com.jaspersoft.studio.field.tree.path" value="st_timetable"/></field>
+ <field name="subjectId" class="java.lang.Long"><property name="com.jaspersoft.studio.field.label" value="subjectId"/><property name="com.jaspersoft.studio.field.tree.path" value="st_timetable"/></field>
+ <field name="subjectName" class="java.lang.String"><property name="com.jaspersoft.studio.field.label" value="subjectName"/><property name="com.jaspersoft.studio.field.tree.path" value="st_timetable"/></field>
+ <field name="examDate" class="java.util.Date"><property name="com.jaspersoft.studio.field.label" value="examDate"/><property name="com.jaspersoft.studio.field.tree.path" value="st_timetable"/></field>
+ <field name="examTime" class="java.lang.String"><property name="com.jaspersoft.studio.field.label" value="examTime"/><property name="com.jaspersoft.studio.field.tree.path" value="st_timetable"/></field>
+ <field name="semester" class="java.lang.String"><property name="com.jaspersoft.studio.field.label" value="semester"/><property name="com.jaspersoft.studio.field.tree.path" value="st_timetable"/></field>
+ <field name="description" class="java.lang.String"><property name="com.jaspersoft.studio.field.label" value="description"/><property name="com.jaspersoft.studio.field.tree.path" value="st_timetable"/></field>
+ <title><band height="54" splitType="Stretch">
+  <staticText>
+  <reportElement x="0" y="0" width="1151" height="45" uuid="d172883b-73e9-416f-aa7e-3fcd3086e281" forecolor="#203D54"/>
+  <box leftPadding="5" rightPadding="5"/>
+  <textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="SansSerif" size="20" isBold="true"/></textElement>
+  <text><![CDATA[Time Table Report]]></text>
+ </staticText>
+ </band></title>
+ <columnHeader><band height="32" splitType="Prevent">
+  <staticText>
+  <reportElement x="0" y="0" width="52" height="32" uuid="d8ebf421-abba-441f-974c-0842966efb76" mode="Opaque" backcolor="#26445B" forecolor="#FFFFFF"/>
+  <box leftPadding="5" rightPadding="5"/>
+  <textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="SansSerif" size="10" isBold="true"/></textElement>
+  <text><![CDATA[ID]]></text>
+ </staticText>
+<staticText>
+  <reportElement x="52" y="0" width="77" height="32" uuid="56ea5afe-52c0-4024-90be-889f77325bc2" mode="Opaque" backcolor="#26445B" forecolor="#FFFFFF"/>
+  <box leftPadding="5" rightPadding="5"/>
+  <textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="SansSerif" size="10" isBold="true"/></textElement>
+  <text><![CDATA[Course Id]]></text>
+ </staticText>
+<staticText>
+  <reportElement x="129" y="0" width="145" height="32" uuid="abd2c979-d18b-471b-819f-bc8ae42a833d" mode="Opaque" backcolor="#26445B" forecolor="#FFFFFF"/>
+  <box leftPadding="5" rightPadding="5"/>
+  <textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="SansSerif" size="10" isBold="true"/></textElement>
+  <text><![CDATA[Course Name]]></text>
+ </staticText>
+<staticText>
+  <reportElement x="274" y="0" width="77" height="32" uuid="bd3331f7-8372-487c-a28d-bbbb732bdf84" mode="Opaque" backcolor="#26445B" forecolor="#FFFFFF"/>
+  <box leftPadding="5" rightPadding="5"/>
+  <textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="SansSerif" size="10" isBold="true"/></textElement>
+  <text><![CDATA[Subject Id]]></text>
+ </staticText>
+<staticText>
+  <reportElement x="351" y="0" width="145" height="32" uuid="c1791e1f-b2f9-45df-9803-546ee32c02f0" mode="Opaque" backcolor="#26445B" forecolor="#FFFFFF"/>
+  <box leftPadding="5" rightPadding="5"/>
+  <textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="SansSerif" size="10" isBold="true"/></textElement>
+  <text><![CDATA[Subject Name]]></text>
+ </staticText>
+<staticText>
+  <reportElement x="496" y="0" width="119" height="32" uuid="b4e3c327-751b-4586-85b2-ef2481fc5840" mode="Opaque" backcolor="#26445B" forecolor="#FFFFFF"/>
+  <box leftPadding="5" rightPadding="5"/>
+  <textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="SansSerif" size="10" isBold="true"/></textElement>
+  <text><![CDATA[Exam Date]]></text>
+ </staticText>
+<staticText>
+  <reportElement x="615" y="0" width="145" height="32" uuid="d1ef8071-d129-493d-994a-8c79d43d6676" mode="Opaque" backcolor="#26445B" forecolor="#FFFFFF"/>
+  <box leftPadding="5" rightPadding="5"/>
+  <textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="SansSerif" size="10" isBold="true"/></textElement>
+  <text><![CDATA[Exam Time]]></text>
+ </staticText>
+<staticText>
+  <reportElement x="760" y="0" width="145" height="32" uuid="24ffbe76-976a-448f-b99c-9bf3222059b3" mode="Opaque" backcolor="#26445B" forecolor="#FFFFFF"/>
+  <box leftPadding="5" rightPadding="5"/>
+  <textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="SansSerif" size="10" isBold="true"/></textElement>
+  <text><![CDATA[Semester]]></text>
+ </staticText>
+<staticText>
+  <reportElement x="905" y="0" width="246" height="32" uuid="ba6d82c4-07b8-4287-a098-5aa2e56f2dd6" mode="Opaque" backcolor="#26445B" forecolor="#FFFFFF"/>
+  <box leftPadding="5" rightPadding="5"/>
+  <textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="SansSerif" size="10" isBold="true"/></textElement>
+  <text><![CDATA[Description]]></text>
+ </staticText>
+ </band></columnHeader>
+ <detail><band height="26" splitType="Stretch">
+  <textField isStretchWithOverflow="true" isBlankWhenNull="true">
+  <reportElement x="0" y="0" width="52" height="26" uuid="cac676f3-e727-46ba-b20a-f5f1a7c0a78a"/>
+  <box leftPadding="5" rightPadding="5" topPadding="3" bottomPadding="3"><bottomPen lineWidth="0.5" lineColor="#D8E0E6"/></box>
+  <textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="SansSerif" size="10"/></textElement>
+  <textFieldExpression><![CDATA[$F{id}]]></textFieldExpression>
+ </textField>
+<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+  <reportElement x="52" y="0" width="77" height="26" uuid="c4c4f4fb-c1e0-40a7-9840-80776876d719"/>
+  <box leftPadding="5" rightPadding="5" topPadding="3" bottomPadding="3"><bottomPen lineWidth="0.5" lineColor="#D8E0E6"/></box>
+  <textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="SansSerif" size="10"/></textElement>
+  <textFieldExpression><![CDATA[$F{courseId}]]></textFieldExpression>
+ </textField>
+<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+  <reportElement x="129" y="0" width="145" height="26" uuid="6f65aa53-dcb0-43aa-b47b-8695bd5e72f3"/>
+  <box leftPadding="5" rightPadding="5" topPadding="3" bottomPadding="3"><bottomPen lineWidth="0.5" lineColor="#D8E0E6"/></box>
+  <textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="SansSerif" size="10"/></textElement>
+  <textFieldExpression><![CDATA[$F{courseName}]]></textFieldExpression>
+ </textField>
+<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+  <reportElement x="274" y="0" width="77" height="26" uuid="80859a4e-91ef-4993-9880-6ef67063bcfa"/>
+  <box leftPadding="5" rightPadding="5" topPadding="3" bottomPadding="3"><bottomPen lineWidth="0.5" lineColor="#D8E0E6"/></box>
+  <textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="SansSerif" size="10"/></textElement>
+  <textFieldExpression><![CDATA[$F{subjectId}]]></textFieldExpression>
+ </textField>
+<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+  <reportElement x="351" y="0" width="145" height="26" uuid="176ce363-d802-4e00-8c09-c782a06208bd"/>
+  <box leftPadding="5" rightPadding="5" topPadding="3" bottomPadding="3"><bottomPen lineWidth="0.5" lineColor="#D8E0E6"/></box>
+  <textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="SansSerif" size="10"/></textElement>
+  <textFieldExpression><![CDATA[$F{subjectName}]]></textFieldExpression>
+ </textField>
+<textField isStretchWithOverflow="true" isBlankWhenNull="true" pattern="dd-MM-yyyy">
+  <reportElement x="496" y="0" width="119" height="26" uuid="22bca15c-bb1f-4c4f-becd-0e1ef9a1ba6d"/>
+  <box leftPadding="5" rightPadding="5" topPadding="3" bottomPadding="3"><bottomPen lineWidth="0.5" lineColor="#D8E0E6"/></box>
+  <textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="SansSerif" size="10"/></textElement>
+  <textFieldExpression><![CDATA[$F{examDate}]]></textFieldExpression>
+ </textField>
+<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+  <reportElement x="615" y="0" width="145" height="26" uuid="ea8f1562-c61e-4d6d-8afd-59cccea45e7f"/>
+  <box leftPadding="5" rightPadding="5" topPadding="3" bottomPadding="3"><bottomPen lineWidth="0.5" lineColor="#D8E0E6"/></box>
+  <textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="SansSerif" size="10"/></textElement>
+  <textFieldExpression><![CDATA[$F{examTime}]]></textFieldExpression>
+ </textField>
+<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+  <reportElement x="760" y="0" width="145" height="26" uuid="f96aeb3c-0439-460c-af7d-dc5cd7bbc305"/>
+  <box leftPadding="5" rightPadding="5" topPadding="3" bottomPadding="3"><bottomPen lineWidth="0.5" lineColor="#D8E0E6"/></box>
+  <textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="SansSerif" size="10"/></textElement>
+  <textFieldExpression><![CDATA[$F{semester}]]></textFieldExpression>
+ </textField>
+<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+  <reportElement x="905" y="0" width="246" height="26" uuid="1c820828-69dc-4bc8-b76e-d6a62ca49e75"/>
+  <box leftPadding="5" rightPadding="5" topPadding="3" bottomPadding="3"><bottomPen lineWidth="0.5" lineColor="#D8E0E6"/></box>
+  <textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="SansSerif" size="10"/></textElement>
+  <textFieldExpression><![CDATA[$F{description}]]></textFieldExpression>
+ </textField>
+ </band></detail>
+ <pageFooter><band height="26">
+  <textField>
+   <reportElement x="0" y="0" width="1151" height="22" uuid="63245f58-f5b0-462b-921d-777aabd49837"/>
+   <textElement textAlignment="Right" verticalAlignment="Middle"><font size="9"/></textElement>
+   <textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
+  </textField>
+ </band></pageFooter>
+</jasperReport>

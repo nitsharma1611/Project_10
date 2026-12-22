@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SQL aliases match JavaBean getter names; classic JasperReports 6.x JRXML. -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="Movie" pageWidth="595" pageHeight="842" columnWidth="555"
+              leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20"
+              whenNoDataType="AllSectionsNoDetail" uuid="fc2c2461-6f8d-4d9d-a662-16c6b672586b">
+    <property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+    <parameter name="createdBy" class="java.lang.String"/>
+    <queryString language="SQL"><![CDATA[SELECT id, title, genre, duration, rating
+FROM orsproject10.st_movie
+ORDER BY id]]></queryString>
+    <field name="id" class="java.lang.Long">
+        <property name="com.jaspersoft.studio.field.label" value="id"/>
+        <property name="com.jaspersoft.studio.field.tree.path" value="st_movie"/>
+    </field>
+    <field name="title" class="java.lang.String">
+        <property name="com.jaspersoft.studio.field.label" value="title"/>
+        <property name="com.jaspersoft.studio.field.tree.path" value="st_movie"/>
+    </field>
+    <field name="genre" class="java.lang.String">
+        <property name="com.jaspersoft.studio.field.label" value="genre"/>
+        <property name="com.jaspersoft.studio.field.tree.path" value="st_movie"/>
+    </field>
+    <field name="duration" class="java.lang.Integer">
+        <property name="com.jaspersoft.studio.field.label" value="duration"/>
+        <property name="com.jaspersoft.studio.field.tree.path" value="st_movie"/>
+    </field>
+    <field name="rating" class="java.lang.Double">
+        <property name="com.jaspersoft.studio.field.label" value="rating"/>
+        <property name="com.jaspersoft.studio.field.tree.path" value="st_movie"/>
+    </field>
+    <title>
+        <band height="54" splitType="Stretch">
+            <staticText>
+                <reportElement x="0" y="0" width="555" height="45" uuid="d646833d-79e4-4435-a52b-39f545e08c45" forecolor="#203D54"/>
+                <box leftPadding="5" rightPadding="5"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="20" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Movie Report]]></text>
+            </staticText>
+        </band>
+    </title>
+    <columnHeader>
+        <band height="32" splitType="Prevent">
+            <staticText>
+                <reportElement x="0" y="0" width="55" height="32" uuid="97929bd7-2bfd-49eb-b925-d731dd1628e2" mode="Opaque" backcolor="#26445B" forecolor="#FFFFFF"/>
+                <box leftPadding="5" rightPadding="5"/>
+                <textElement textAlignment="Left" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[ID]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="55" y="0" width="200" height="32" uuid="5c250a8d-5291-4219-a359-d814e393ff47" mode="Opaque" backcolor="#26445B" forecolor="#FFFFFF"/>
+                <box leftPadding="5" rightPadding="5"/>
+                <textElement textAlignment="Left" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Title]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="255" y="0" width="110" height="32" uuid="9794d0a8-86a6-44c3-8bc7-385eee216dd9" mode="Opaque" backcolor="#26445B" forecolor="#FFFFFF"/>
+                <box leftPadding="5" rightPadding="5"/>
+                <textElement textAlignment="Left" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Genre]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="365" y="0" width="100" height="32" uuid="6e248f40-4f57-459e-abbf-6f0db430990f" mode="Opaque" backcolor="#26445B" forecolor="#FFFFFF"/>
+                <box leftPadding="5" rightPadding="5"/>
+                <textElement textAlignment="Left" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Duration]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="465" y="0" width="90" height="32" uuid="081d14c0-613f-4f4a-bdd0-9a798e00b23f" mode="Opaque" backcolor="#26445B" forecolor="#FFFFFF"/>
+                <box leftPadding="5" rightPadding="5"/>
+                <textElement textAlignment="Left" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Rating]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+    <detail>
+        <band height="26" splitType="Stretch">
+            <textField isStretchWithOverflow="true" isBlankWhenNull="true">
+                <reportElement x="0" y="0" width="55" height="26" uuid="076a96e7-ae41-4bb7-b285-38c2d14f4ccd"/>
+                <box leftPadding="5" rightPadding="5" topPadding="3" bottomPadding="3">
+                    <bottomPen lineWidth="0.5" lineColor="#D8E0E6"/>
+                </box>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{id}]]></textFieldExpression>
+            </textField>
+            <textField isStretchWithOverflow="true" isBlankWhenNull="true">
+                <reportElement x="55" y="0" width="200" height="26" uuid="908e509c-a644-4439-abad-0da579575668"/>
+                <box leftPadding="5" rightPadding="5" topPadding="3" bottomPadding="3">
+                    <bottomPen lineWidth="0.5" lineColor="#D8E0E6"/>
+                </box>
+                <textElement textAlignment="Left" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{title}]]></textFieldExpression>
+            </textField>
+            <textField isStretchWithOverflow="true" isBlankWhenNull="true">
+                <reportElement x="255" y="0" width="110" height="26" uuid="9eea5bef-7080-4be4-86b9-a88bfef79e42"/>
+                <box leftPadding="5" rightPadding="5" topPadding="3" bottomPadding="3">
+                    <bottomPen lineWidth="0.5" lineColor="#D8E0E6"/>
+                </box>
+                <textElement textAlignment="Left" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{genre}]]></textFieldExpression>
+            </textField>
+            <textField isStretchWithOverflow="true" isBlankWhenNull="true">
+                <reportElement x="365" y="0" width="100" height="26" uuid="f5781165-bca1-440e-9827-a8bdee694709"/>
+                <box leftPadding="5" rightPadding="5" topPadding="3" bottomPadding="3">
+                    <bottomPen lineWidth="0.5" lineColor="#D8E0E6"/>
+                </box>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{duration}]]></textFieldExpression>
+            </textField>
+            <textField isStretchWithOverflow="true" isBlankWhenNull="true">
+                <reportElement x="465" y="0" width="90" height="26" uuid="680aed65-dc88-47eb-95dc-468fa103b86e"/>
+                <box leftPadding="5" rightPadding="5" topPadding="3" bottomPadding="3">
+                    <bottomPen lineWidth="0.5" lineColor="#D8E0E6"/>
+                </box>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{rating}]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+    <pageFooter>
+        <band height="26">
+            <textField>
+                <reportElement x="0" y="0" width="555" height="22" uuid="6b918607-d9f8-4116-b2f6-b09fdf60f80c"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
+            </textField>
+        </band>
+    </pageFooter>
+</jasperReport>
